@@ -40,7 +40,7 @@ Você é um analista de conflitos internacionais. Analise as notícias abaixo so
 
 NOTÍCIAS (mais recentes primeiro):
 {context}
-
+No campo title: NUNCA use emojis de bandeira (🇺🇸🇮🇱🇮🇷). Use apenas texto puro.
 RESPONDA APENAS COM JSON VÁLIDO — sem texto antes ou depois, sem markdown, sem ```:
 {{
   "new_events": [
