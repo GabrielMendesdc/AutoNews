@@ -18,7 +18,8 @@ RELEVANCE_KEYWORDS = {
     "casualties": 2, "killed": 2, "dead": 2, "wounded": 2,
     "gulf": 1, "middle east": 2, "strait of hormuz": 3,
     "al udeid": 3, "5th fleet": 3, "bahrain": 1,
-    "sanctions": 1, "regime change": 3,
+    "sanctions": 1, "regime change": 3, "desalination": 3,
+    "bapco": 3, "refinery": 2, "oil facility": 2, "pipeline": 2,
 }
 
 BLACKLIST_KEYWORDS = [

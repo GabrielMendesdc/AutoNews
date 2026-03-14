@@ -5,8 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alvos Atacados | Conflito Irã 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
+<style>
+.attacker-block {
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.attacker-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.attacker-header.us  { background:rgba(74,144,217,0.08);  border-left:4px solid var(--accent-us); }
+.attacker-header.il  { background:rgba(200,168,75,0.08);  border-left:4px solid var(--accent-il); }
+.attacker-header.ir  { background:rgba(192,57,43,0.08);   border-left:4px solid var(--accent-ir); }
+.attacker-header.hzb { background:rgba(90,122,106,0.08);  border-left:4px solid #7ab89e; }
+.attacker-name { font-family:var(--mono); font-size:0.85rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; }
+.attacker-name.us  { color:var(--accent-us); }
+.attacker-name.il  { color:var(--accent-il); }
+.attacker-name.ir  { color:var(--accent-ir); }
+.attacker-name.hzb { color:#7ab89e; }
+.attacker-stats { margin-left:auto; display:flex; gap:0.7rem; flex-wrap:wrap; }
+.att-stat { text-align:center; background:var(--surface2); border:1px solid var(--border); border-radius:4px; padding:0.3rem 0.7rem; }
+.att-stat-num   { font-family:var(--mono); font-size:1rem; font-weight:700; line-height:1.1; }
+.att-stat-label { font-size:0.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+.att-stat.us  .att-stat-num { color:var(--accent-us); }
+.att-stat.il  .att-stat-num { color:var(--accent-il); }
+.att-stat.ir  .att-stat-num { color:var(--accent-ir); }
+.att-stat.hzb .att-stat-num { color:#7ab89e; }
+
+.target-categories { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); }
+.target-category { padding:1.2rem 1.4rem; border-right:1px solid var(--border); min-height:120px; }
+.target-category:last-child { border-right:none; }
+.cat-header { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.8rem; padding-bottom:0.6rem; border-bottom:1px solid var(--border); }
+.cat-icon  { font-size:1rem; }
+.cat-title { font-family:var(--mono); font-size:0.62rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+.cat-count { margin-left:auto; font-family:var(--mono); font-size:0.75rem; font-weight:700; color:var(--text); }
+
+.target-item { display:flex; flex-direction:column; gap:0.2rem; padding:0.5rem 0; border-bottom:1px solid rgba(42,47,58,0.5); font-size:0.78rem; }
+.target-item:last-child { border-bottom:none; }
+.target-item-name { font-weight:600; line-height:1.3; }
+.target-item-meta { color:var(--muted); font-size:0.72rem; line-height:1.4; }
+.target-item-date { font-family:var(--mono); font-size:0.6rem; color:var(--muted); margin-top:0.1rem; }
+.target-item a    { color:var(--accent-us); font-size:0.68rem; text-decoration:none; }
+.target-item a:hover { text-decoration:underline; }
+.cat-empty { color:var(--muted); font-size:0.75rem; font-style:italic; }
+
+.focus-summary { background:var(--surface2); border:1px solid var(--border); border-top:none; padding:0.7rem 1.2rem; font-size:0.75rem; color:var(--muted); line-height:1.6; font-style:italic; }
+
+/* AUTO-UPDATE badges para novos itens */
+.target-item.new { border-left:2px solid var(--accent-us); padding-left:0.5rem; }
+
+@media(max-width:700px) {
+  .target-categories { grid-template-columns:1fr 1fr; }
+  .target-category   { border-right:none; border-bottom:1px solid var(--border); }
+  .attacker-stats    { display:none; }
+}
+</style>
 </head>
 <body>
 <nav>
@@ -22,75 +80,164 @@
 
 <div style="max-width:1200px;margin:0 auto;">
 <div class="page-header">
-  <div class="page-label">// 04 — <span class="live-dot"></span>Situação em atualização · 10 Mar 2026</div>
+  <div class="page-label">// 04 — <span class="live-dot"></span>Situação em atualização · 08 Mar 2026</div>
   <h1><em>Alvos</em> Atacados</h1>
-  <p class="page-subtitle">Locais militares, civis e de infraestrutura atingidos.</p>
+  <p class="page-subtitle">O que cada lado tem focado em destruir — militar, nuclear, infraestrutura ou civil.</p>
 </div>
 </div>
 
-
-
-
-<!-- AUTO-UPDATE:alvos | 10 Mar 2026 12:47 UTC -->
-<div class="section" id="latest-alvos">
-  <div class="section-label">// Últimas Notícias</div>
-  <h2>📰 Atualizações Recentes
-    <span class="update-badge">5 artigos · 10 Mar 2026 12:47 UTC</span>
-  </h2>
-  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">
-    Detectadas automaticamente. Clique para expandir e ver fonte.
-  </p>
-  <div class="timeline">
-    <div class="tl-item">
-      <input class="detail-toggle" type="checkbox" id="ev_2">
-      <label class="expand-btn" for="ev_2">↳ expandir</label>
-      <div class="expandable-body">De acordo com o Ministério de Saúde iraniano, 1.255 pessoas foram mortas em ataques dos EUA e Israel, com a maioria sendo civis. O ataque também causou danos a infraestrutura petrolífera.<br><a class="source-link" href="https://www.aljazeera.com/news/2026/3/9/iran-says-1255-killed-in-us-israeli-attacks-mostly-civilians" target="_blank" rel="noopener">↗ Al Jazeera English</a></div>
-      <div class="tl-card">
-        <div class="tl-date">9 Mar</div>
-        <div class="tl-title">Irã registra 1.255 mortos em ataques dos EUA e Israel</div>
-        <div class="tl-body">De acordo com o Ministério de Saúde iraniano, 1.255 pessoas foram mortas em ataques dos EUA e Israel, com a maioria sendo civis. O ataque também causou danos a infraestrutura petro</div>
-        <div class="tl-tags"><span class="tag tag-us">EUA</span><span class="tag tag-il">Israel</span><span class="tag tag-ir">Irã</span><span class="tag tag-neutral">Golfo</span><span class="tag tag-neutral">Infraestrutura</span><span class="tag tag-neutral">Civis</span></div>
-      </div>
-    </div>
-    <div class="tl-item">
-      <input class="detail-toggle" type="checkbox" id="ev_3">
-      <label class="expand-btn" for="ev_3">↳ expandir</label>
-      <div class="expandable-body">As bolsas de valores, incluindo a de Nova York, caíram devido à intensificação do conflito, com preços do petróleo chegando a $120 por barril.<br><a class="source-link" href="https://www.huffpost.com/entry/ap-financial-markets-wall-street-oil-barrel-iran-war_n_69aeb85fe4b0c722e1e60155" target="_blank" rel="noopener">↗ HuffPost</a></div>
-      <div class="tl-card">
-        <div class="tl-date">9 Mar</div>
-        <div class="tl-title">Bolsa de Nova York cai com intensificação do conflito</div>
-        <div class="tl-body">As bolsas de valores, incluindo a de Nova York, caíram devido à intensificação do conflito, com preços do petróleo chegando a $120 por barril.</div>
-        <div class="tl-tags"><span class="tag tag-us">EUA</span><span class="tag tag-ir">Irã</span><span class="tag tag-neutral">Petróleo</span><span class="tag tag-neutral">Mercado Financeiro</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- END-AUTO-UPDATE:alvos -->
 <!-- INSERT:alvos -->
 
 <div style="max-width:1200px;margin:0 auto;">
 <div class="section">
-  <div class="section-label">// EUA + Israel atacaram no Irã</div>
-  <h2>Locais Atacados</h2>
-  <div class="grid-3" style="margin-bottom:2rem;">
-    <div class="target-card"><div class="target-country">🇮🇷 Teerã</div><div class="target-name">Liderança Política e IRGC</div><div class="target-hits"><span class="hit-badge hit-missiles">10+ ondas</span><span class="hit-badge hit-dead">Khamenei morto</span></div><div class="target-note">Residência e bunkers de Khamenei destruídos. Arena Azadi destruída. Intel do IRGC em Lorestan atingida.</div></div>
-    <div class="target-card"><div class="target-country">🇮🇷 Nacional</div><div class="target-name">Marinha e Lançadores</div><div class="target-hits"><span class="hit-badge hit-missiles">20+ navios</span><span class="hit-badge hit-dead">~50% lançadores</span></div><div class="target-note">EUA afirma ter destruído essencialmente toda a Marinha iraniana. Israel destruiu metade dos lançadores de balísticos.</div></div>
-    <div class="target-card"><div class="target-country">🇮🇷 Lorestan</div><div class="target-name">Base Intel IRGC</div><div class="target-hits"><span class="hit-badge hit-missiles">Destruído</span></div><div class="target-note">Strike direto destruiu instalação de inteligência da Guarda Revolucionária. Baixas de pessoal sênior.</div></div>
+  <div class="section-label">// Por atacante</div>
+  <h2>Padrão de Alvos por País</h2>
+
+  <!-- EUA -->
+  <div class="attacker-block" id="alvos-us">
+    <div class="attacker-header us">
+      <span class="attacker-name us">EUA</span>
+      <div class="attacker-stats">
+        <div class="att-stat us"><div class="att-stat-num" id="stat-us-militar">20+</div><div class="att-stat-label">Militares</div></div>
+        <div class="att-stat us"><div class="att-stat-num" id="stat-us-nuclear">3+</div><div class="att-stat-label">Nucleares</div></div>
+        <div class="att-stat us"><div class="att-stat-num" id="stat-us-infra">5+</div><div class="att-stat-label">Infra</div></div>
+        <div class="att-stat us"><div class="att-stat-num" id="stat-us-civil">1</div><div class="att-stat-label">Civil</div></div>
+      </div>
+    </div>
+    <div class="target-categories">
+      <div class="target-category" id="cat-us-militar">
+        <div class="cat-header"><span class="cat-icon">⚔️</span><span class="cat-title">Militar</span><span class="cat-count">4</span></div>
+        <div class="target-item"><div class="target-item-name">Marinha Iraniana</div><div class="target-item-meta">20+ navios destruídos, submarino principal afundado no Oceano Índico.</div><div class="target-item-date">3 Mar</div></div>
+        <div class="target-item"><div class="target-item-name">Lançadores de Mísseis Balísticos</div><div class="target-item-meta">~50% dos lançadores destruídos nas primeiras 72h.</div><div class="target-item-date">28 Fev</div></div>
+        <div class="target-item"><div class="target-item-name">Base Intel IRGC — Lorestan</div><div class="target-item-meta">Instalação de inteligência da Guarda Revolucionária destruída.</div><div class="target-item-date">28 Fev</div></div>
+        <div class="target-item"><div class="target-item-name">Defesas Aéreas (SAMs + Radar)</div><div class="target-item-meta">Supressão de defesas aéreas na 1ª fase coordenada com Israel.</div><div class="target-item-date">28 Fev</div></div>
+      </div>
+      <div class="target-category" id="cat-us-nuclear">
+        <div class="cat-header"><span class="cat-icon">☢️</span><span class="cat-title">Nuclear / Estratégico</span><span class="cat-count">2</span></div>
+        <div class="target-item"><div class="target-item-name">Programa Nuclear (disputado)</div><div class="target-item-meta">Trump afirma ter "obliterado". AIEA diz que nenhuma instalação nuclear foi atingida (2 Mar).</div><div class="target-item-date">28 Fev</div></div>
+        <div class="target-item"><div class="target-item-name">Liderança — Khamenei</div><div class="target-item-meta">Líder supremo morto em strike conjunto com Israel. Família imediata também morta.</div><div class="target-item-date">28 Fev</div></div>
+      </div>
+      <div class="target-category" id="cat-us-infra">
+        <div class="cat-header"><span class="cat-icon">🏭</span><span class="cat-title">Infraestrutura</span><span class="cat-count">1</span></div>
+        <div class="target-item"><div class="target-item-name">Energia e Comunicação — Teerã</div><div class="target-item-meta">Cortes de energia relatados em Teerã e sul do Irã após os strikes.</div><div class="target-item-date">28 Fev</div></div>
+      </div>
+      <div class="target-category" id="cat-us-civil">
+        <div class="cat-header"><span class="cat-icon">🏘️</span><span class="cat-title">Civil</span><span class="cat-count">1</span></div>
+        <div class="target-item"><div class="target-item-name">Área Residencial — Teerã (colateral)</div><div class="target-item-meta">180 mortos em escola (não verificado). Acesso à mídia restrito no Irã.</div><div class="target-item-date">28 Fev</div></div>
+      </div>
+    </div>
+    <div class="focus-summary">Foco principal: degradar capacidade militar e de retaliação — lançadores, Marinha, IRGC e liderança. Objetivo declarado: "mudança de regime".</div>
   </div>
-  <div class="section-label">// Irã atacou na Região</div>
-  <div class="grid-3">
-    <div class="target-card"><div class="target-country">🇮🇱 Israel</div><div class="target-name">Tel Aviv + Beit Shemesh</div><div class="target-hits"><span class="hit-badge hit-missiles">90+65+25 mísseis</span><span class="hit-badge hit-dead">9 mortos</span></div><div class="target-note">Sinagoga e residências em Beit Shemesh: 9 mortos, 49 feridos. 1 morta em Tel Aviv. Lançamentos caindo a cada dia.</div></div>
-    <div class="target-card"><div class="target-country">🇧🇭 Bahrein</div><div class="target-name">5ª Frota dos EUA</div><div class="target-hits"><span class="hit-badge hit-missiles">Múltiplos hits</span><span class="hit-badge hit-drones">Drones</span></div><div class="target-note">Sede da 5ª Frota americana atacada múltiplas vezes. Aeroporto de Manama atingido.</div></div>
-    <div class="target-card"><div class="target-country">🇶🇦 Catar</div><div class="target-name">Base Al Udeid (EUA)</div><div class="target-hits"><span class="hit-badge hit-missiles">65 balísticos</span><span class="hit-badge hit-dead">16 feridos</span></div><div class="target-note">Maior base americana no Oriente Médio. Catar interceptou 72 mísseis e 17 drones.</div></div>
-    <div class="target-card"><div class="target-country">🇸🇦 Arábia Saudita</div><div class="target-name">Embaixada EUA + Infra</div><div class="target-hits"><span class="hit-badge hit-drones">2 drones</span></div><div class="target-note">2 drones atingiram complexo da Embaixada americana em Riad. EUA fechou embaixadas na Arábia, Kuwait e Líbano.</div></div>
-    <div class="target-card"><div class="target-country">🇰🇼 Kuwait</div><div class="target-name">Base Ali al-Salem</div><div class="target-hits"><span class="hit-badge hit-missiles">97 balísticos</span><span class="hit-badge hit-drones">283 drones</span></div><div class="target-note">Custo de defesa ~$1,5B. Possível abate de 3 F-15 americanos. 4+ civis mortos.</div></div>
-    <div class="target-card"><div class="target-country">🇬🇧 Chipre</div><div class="target-name">Base da RAF (UK)</div><div class="target-hits"><span class="hit-badge hit-drones">Drone atingiu</span></div><div class="target-note">Primeiro ataque a solo europeu no conflito. Gerou alerta máximo na OTAN.</div></div>
+
+  <!-- ISRAEL -->
+  <div class="attacker-block" id="alvos-il">
+    <div class="attacker-header il">
+      <span class="attacker-name il">Israel</span>
+      <div class="attacker-stats">
+        <div class="att-stat il"><div class="att-stat-num" id="stat-il-strikes">2.500+</div><div class="att-stat-label">Strikes</div></div>
+        <div class="att-stat il"><div class="att-stat-num" id="stat-il-nuclear">5+</div><div class="att-stat-label">Nucleares</div></div>
+        <div class="att-stat il"><div class="att-stat-num" id="stat-il-infra">10+</div><div class="att-stat-label">Infra</div></div>
+        <div class="att-stat il"><div class="att-stat-num" id="stat-il-dahiyeh">26</div><div class="att-stat-label">Dahiyeh</div></div>
+      </div>
+    </div>
+    <div class="target-categories">
+      <div class="target-category" id="cat-il-militar">
+        <div class="cat-header"><span class="cat-icon">⚔️</span><span class="cat-title">Militar</span><span class="cat-count">3</span></div>
+        <div class="target-item"><div class="target-item-name">Lançadores de Balísticos — Irã</div><div class="target-item-meta">~50% dos lançadores destruídos. Volume de mísseis caiu 86% até dia 5.</div><div class="target-item-date">28 Fev – 5 Mar</div></div>
+        <div class="target-item"><div class="target-item-name">Depósitos de Drones Shahed</div><div class="target-item-meta">Volume de drones iranianos caiu 73% até o Dia 6.</div><div class="target-item-date">28 Fev – 5 Mar</div></div>
+        <div class="target-item"><div class="target-item-name">Forças Hezbollah — Sul do Líbano</div><div class="target-item-meta">91ª Divisão avançou até Kfarkela e Qouzah. 26 rodadas na Dahiyeh.</div><div class="target-item-date">2 Mar+</div></div>
+      </div>
+      <div class="target-category" id="cat-il-nuclear">
+        <div class="cat-header"><span class="cat-icon">☢️</span><span class="cat-title">Nuclear / Estratégico</span><span class="cat-count">2</span></div>
+        <div class="target-item"><div class="target-item-name">Programa Nuclear Iraniano</div><div class="target-item-meta">Netanyahu: objetivo de eliminar permanentemente a capacidade nuclear do Irã.</div><div class="target-item-date">28 Fev</div></div>
+        <div class="target-item"><div class="target-item-name">Sucessão de Khamenei</div><div class="target-item-meta">Israel declarou que qualquer novo líder será "alvo inequívoco".</div><div class="target-item-date">1 Mar</div></div>
+      </div>
+      <div class="target-category" id="cat-il-infra">
+        <div class="cat-header"><span class="cat-icon">🏭</span><span class="cat-title">Infraestrutura</span><span class="cat-count">1</span></div>
+        <div class="target-item"><div class="target-item-name">Arena Azadi — Teerã</div><div class="target-item-meta">Estádio nacional iraniano destruído em strike israelense.</div><div class="target-item-date">28 Fev</div></div>
+      </div>
+      <div class="target-category" id="cat-il-civil">
+        <div class="cat-header"><span class="cat-icon">🏘️</span><span class="cat-title">Civil / Urbano</span><span class="cat-count">1</span></div>
+        <div class="target-item"><div class="target-item-name">Dahiyeh — Beirute Sul</div><div class="target-item-meta">26 rodadas de ataques no subúrbio sul de Beirute, reduto do Hezbollah.</div><div class="target-item-date">2 Mar+</div></div>
+      </div>
+    </div>
+    <div class="focus-summary">Foco principal: eliminar capacidade ofensiva do Irã (drones e mísseis) e degradar o Hezbollah. 2.500 strikes com 6.000+ armas em 8 dias.</div>
   </div>
+
+  <!-- IRÃ -->
+  <div class="attacker-block" id="alvos-ir">
+    <div class="attacker-header ir">
+      <span class="attacker-name ir">Irã</span>
+      <div class="attacker-stats">
+        <div class="att-stat ir"><div class="att-stat-num" id="stat-ir-bases">27+</div><div class="att-stat-label">Bases atacadas</div></div>
+        <div class="att-stat ir"><div class="att-stat-num" id="stat-ir-missiles">500+</div><div class="att-stat-label">Mísseis</div></div>
+        <div class="att-stat ir"><div class="att-stat-num" id="stat-ir-drones">2.000+</div><div class="att-stat-label">Drones</div></div>
+        <div class="att-stat ir"><div class="att-stat-num" id="stat-ir-civil">10+</div><div class="att-stat-label">Civis mortos</div></div>
+      </div>
+    </div>
+    <div class="target-categories">
+      <div class="target-category" id="cat-ir-militar">
+        <div class="cat-header"><span class="cat-icon">⚔️</span><span class="cat-title">Militar</span><span class="cat-count">5</span></div>
+        <div class="target-item"><div class="target-item-name">27+ Bases dos EUA no Golfo</div><div class="target-item-meta">Bahrein (5ª Frota), Catar (Al Udeid), Kuwait (Ali al-Salem), Arábia Saudita, Iraque.</div><div class="target-item-date">28 Fev – 5 Mar</div></div>
+        <div class="target-item"><div class="target-item-name">Base RAF — Chipre (UK)</div><div class="target-item-meta">Primeiro ataque a solo europeu. Debate sobre Artigo 5 da OTAN.</div><div class="target-item-date">3 Mar</div></div>
+        <div class="target-item"><div class="target-item-name">Base Al Udeid — Catar</div><div class="target-item-meta">65 balísticos + 17 drones. 16 feridos. Catar interceptou 72 mísseis.</div><div class="target-item-date">28 Fev+</div></div>
+        <div class="target-item"><div class="target-item-name">Base Ali al-Salem — Kuwait</div><div class="target-item-meta">97 balísticos + 283 drones. Custo de defesa ~$1,5B.</div><div class="target-item-date">28 Fev+</div></div>
+        <div class="target-item"><div class="target-item-name">5ª Frota — Bahrein</div><div class="target-item-meta">Sede da frota americana no Golfo. Aeroporto de Manama atingido.</div><div class="target-item-date">28 Fev+</div></div>
+      </div>
+      <div class="target-category" id="cat-ir-nuclear">
+        <div class="cat-header"><span class="cat-icon">☢️</span><span class="cat-title">Nuclear / Estratégico</span><span class="cat-count">0</span></div>
+        <div class="cat-empty">Nenhum alvo nuclear identificado nos ataques iranianos.</div>
+      </div>
+      <div class="target-category" id="cat-ir-infra">
+        <div class="cat-header"><span class="cat-icon">🏭</span><span class="cat-title">Infraestrutura</span><span class="cat-count">2</span></div>
+        <div class="target-item"><div class="target-item-name">Instalações Petrolíferas do Golfo</div><div class="target-item-meta">Ataques a energia para impor custo econômico aos países do Golfo.</div><div class="target-item-date">1–5 Mar</div></div>
+        <div class="target-item"><div class="target-item-name">Aeroporto de Manama — Bahrein</div><div class="target-item-meta">Aeroporto civil atingido como parte do ataque à 5ª Frota.</div><div class="target-item-date">28 Fev</div></div>
+      </div>
+      <div class="target-category" id="cat-ir-civil">
+        <div class="cat-header"><span class="cat-icon">🏘️</span><span class="cat-title">Civil</span><span class="cat-count">3</span></div>
+        <div class="target-item"><div class="target-item-name">Beit Shemesh — Israel</div><div class="target-item-meta">Sinagoga e prédios residenciais: 9 mortos, 49 feridos.</div><div class="target-item-date">28 Fev</div></div>
+        <div class="target-item"><div class="target-item-name">Tel Aviv — Israel</div><div class="target-item-meta">1 morta, 22 feridos em onda de mísseis balísticos.</div><div class="target-item-date">28 Fev</div></div>
+        <div class="target-item"><div class="target-item-name">Embaixada EUA — Riad</div><div class="target-item-meta">2 drones atingiram complexo da embaixada americana na Arábia Saudita.</div><div class="target-item-date">1 Mar</div></div>
+      </div>
+    </div>
+    <div class="focus-summary">Foco principal: saturar defesas do Golfo com drones baratos e forçar custo assimétrico. Escalada horizontal — atacou todos os países que hospedam forças dos EUA.</div>
+  </div>
+
+  <!-- HEZBOLLAH -->
+  <div class="attacker-block" id="alvos-hzb">
+    <div class="attacker-header hzb">
+      <span class="attacker-name hzb">Hezbollah / Líbano</span>
+      <div class="attacker-stats">
+        <div class="att-stat hzb"><div class="att-stat-num" id="stat-hzb-mortos">123+</div><div class="att-stat-label">Mortos Líbano</div></div>
+        <div class="att-stat hzb"><div class="att-stat-num">Limitado</div><div class="att-stat-label">Participação</div></div>
+      </div>
+    </div>
+    <div class="target-categories">
+      <div class="target-category" id="cat-hzb-militar">
+        <div class="cat-header"><span class="cat-icon">⚔️</span><span class="cat-title">Militar</span><span class="cat-count">1</span></div>
+        <div class="target-item"><div class="target-item-name">Norte de Israel — Foguetes Limitados</div><div class="target-item-meta">Participação restrita. Hezbollah condenou os ataques mas não entrou diretamente no conflito.</div><div class="target-item-date">28 Fev+</div></div>
+      </div>
+      <div class="target-category" id="cat-hzb-nuclear">
+        <div class="cat-header"><span class="cat-icon">☢️</span><span class="cat-title">Nuclear / Estratégico</span><span class="cat-count">0</span></div>
+        <div class="cat-empty">Nenhum alvo estratégico identificado.</div>
+      </div>
+      <div class="target-category" id="cat-hzb-infra">
+        <div class="cat-header"><span class="cat-icon">🏭</span><span class="cat-title">Infraestrutura</span><span class="cat-count">0</span></div>
+        <div class="cat-empty">Nenhum alvo de infraestrutura identificado.</div>
+      </div>
+      <div class="target-category" id="cat-hzb-civil">
+        <div class="cat-header"><span class="cat-icon">🏘️</span><span class="cat-title">Civil</span><span class="cat-count">0</span></div>
+        <div class="cat-empty">Dados insuficientes no período.</div>
+      </div>
+    </div>
+    <div class="focus-summary">Participação limitada — não entrou diretamente. Israel avançou no Líbano com a 91ª Divisão desde 2 Mar, causando 123+ mortos.</div>
+  </div>
+
 </div>
 </div>
 
 <div class="disclaimer">
-  <p>Síntese jornalística compilada de fontes públicas (Reuters, Al Jazeera, CNN, BBC, CSIS, Carnegie Endowment) com dados até 8 Mar 2026. Dados de vítimas iranianas de difícil verificação independente. Este site não expressa posição política.</p>
+  <p>Síntese jornalística compilada de fontes públicas (Reuters, Al Jazeera, CNN, BBC, CSIS) com dados até 13 Mar 2026. Dados de vítimas iranianas de difícil verificação independente. Este site não expressa posição política.</p>
 </div>
 </body>
 </html>

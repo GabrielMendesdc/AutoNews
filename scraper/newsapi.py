@@ -21,7 +21,7 @@ SEARCH_QUERIES = {
     "timeline":   ["Iran Israel USA war 2026", "Iran attack missile drone 2026"],
     "custos":     ["Iran Shahed drone cost", "Patriot missile interceptor cost Iran"],
     "aliados":    ["Iran war allies Gulf states 2026", "NATO Iran conflict 2026"],
-    "alvos":      ["Iran attack targets 2026", "Israel strike Iran nuclear 2026"],
+    "alvos":      ["Iran attack targets 2026", "Israel strike Iran nuclear 2026", "Iran drone infrastructure attack Bahrain 2026",],
     "vitimas":    ["Iran war casualties 2026", "Iran Israel civilian deaths 2026"],
     "estrategia": ["Iran military strategy 2026", "Israel Iran war strategy"],
     "incursoes":  ["Iran IRGC incursion 2026", "Israel Lebanon incursion 2026"],

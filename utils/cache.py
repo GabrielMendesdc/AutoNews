@@ -57,9 +57,18 @@ def load_raw() -> list[dict]:
     return _read(RAW_CACHE)
 
 
-def save_raw(articles: list[dict]):
-    _write(RAW_CACHE, articles)
-    print(f"  💾 {len(articles)} artigos brutos salvos → {RAW_CACHE}")
+def save_raw(articles: list[dict], accumulate: bool = True):
+    """Salva artigos brutos. Por padrão acumula com os existentes (dedup por URL)."""
+    if accumulate:
+        existing = _read(RAW_CACHE) or []
+        existing_urls = {a.get("url") for a in existing}
+        new_only = [a for a in articles if a.get("url") not in existing_urls]
+        combined = existing + new_only
+        _write(RAW_CACHE, combined)
+        print(f"  💾 +{len(new_only)} novos ({len(combined)} total) → {RAW_CACHE}")
+    else:
+        _write(RAW_CACHE, articles)
+        print(f"  💾 {len(articles)} artigos brutos salvos → {RAW_CACHE}")
 
 
 # ── Processed articles (saída do processor) ───────────────────────────────────

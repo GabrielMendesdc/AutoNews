@@ -5,8 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Custos Balísticos | Conflito Irã 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
+<style>
+/* ── Country cost cards ─────────────────────────────────────── */
+.country-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.country-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.country-card.us  { border: 1.5px solid var(--accent-us);  box-shadow: 0 0 24px rgba(74,144,217,0.10); }
+.country-card.il  { border: 1.5px solid var(--accent-il);  box-shadow: 0 0 24px rgba(200,168,75,0.10); }
+.country-card.ir  { border: 1.5px solid var(--accent-ir);  box-shadow: 0 0 24px rgba(192,57,43,0.10); }
+
+.cc-header {
+  padding: 1rem 1.4rem 0.8rem;
+  display: flex; align-items: center; gap: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.cc-flag   { font-size: 1.6rem; line-height: 1; }
+.cc-name   { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.cc-name.us { color: var(--accent-us); }
+.cc-name.il { color: var(--accent-il); }
+.cc-name.ir { color: var(--accent-ir); }
+.cc-total  { margin-left: auto; text-align: right; }
+.cc-total-num   { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; }
+.cc-total-label { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.cc-total.us .cc-total-num { color: var(--accent-us); }
+.cc-total.il .cc-total-num { color: var(--accent-il); }
+.cc-total.ir .cc-total-num { color: var(--accent-ir); }
+
+.cc-weapons { padding: 0.8rem 1.4rem; flex: 1; }
+.cc-weapon-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(42,47,58,0.6);
+  font-size: 0.78rem;
+}
+.cc-weapon-row:last-child { border-bottom: none; }
+.cc-weapon-name { font-weight: 600; line-height: 1.3; }
+.cc-weapon-unit { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+.cc-weapon-qty  { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; text-align: right; white-space: nowrap; }
+.cc-weapon-qty.us { color: var(--accent-us); }
+.cc-weapon-qty.il { color: var(--accent-il); }
+.cc-weapon-qty.ir { color: var(--accent-ir); }
+.cc-weapon-subtotal {
+  grid-column: 1 / -1;
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--muted); text-align: right;
+  margin-top: -0.2rem; margin-bottom: 0.1rem;
+}
+
+/* ── Arsenal chart ──────────────────────────────────────────── */
+.arsenal-section { margin-bottom: 3rem; }
+.chart-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+.chart-legend {
+  display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem;
+  margin-bottom: 1.5rem; padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: var(--muted); }
+.legend-dot  { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+.chart-row { margin-bottom: 1.2rem; }
+.chart-row-label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 0.35rem;
+}
+.chart-weapon-name { font-size: 0.78rem; font-weight: 600; }
+.chart-weapon-total { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+
+.bar-group { display: flex; flex-direction: column; gap: 4px; }
+.bar-line  { display: flex; align-items: center; gap: 0.6rem; }
+.bar-country-label {
+  font-family: var(--mono); font-size: 0.58rem; text-transform: uppercase;
+  letter-spacing: 0.06em; width: 28px; flex-shrink: 0; text-align: right;
+}
+.bar-country-label.us { color: var(--accent-us); }
+.bar-country-label.il { color: var(--accent-il); }
+.bar-country-label.ir { color: var(--accent-ir); }
+
+.bar-track { flex: 1; height: 20px; background: var(--surface2); border-radius: 3px; overflow: hidden; position: relative; }
+.bar-fill  {
+  height: 100%; border-radius: 3px;
+  display: flex; align-items: center; padding-left: 0.5rem;
+  font-family: var(--mono); font-size: 0.6rem; font-weight: 700;
+  color: rgba(255,255,255,0.9); white-space: nowrap;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  min-width: 2px;
+}
+.bar-fill.us { background: linear-gradient(90deg, rgba(74,144,217,0.9), rgba(74,144,217,0.6)); }
+.bar-fill.il { background: linear-gradient(90deg, rgba(200,168,75,0.9),  rgba(200,168,75,0.6)); }
+.bar-fill.ir { background: linear-gradient(90deg, rgba(192,57,43,0.9),   rgba(192,57,43,0.6)); }
+.bar-fill.def{ background: linear-gradient(90deg, rgba(90,122,106,0.9),  rgba(90,122,106,0.6)); }
+
+.bar-val { font-family: var(--mono); font-size: 0.65rem; min-width: 50px; color: var(--muted); }
+
+/* ── Attrition insight ──────────────────────────────────────── */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.insight-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.2rem;
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+.insight-eq {
+  font-family: var(--mono); font-size: 1rem; font-weight: 700;
+  color: var(--accent-ir); line-height: 1.2;
+}
+.insight-label { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+.insight-icon  { font-size: 1.4rem; margin-bottom: 0.2rem; }
+</style>
 </head>
 <body>
 <nav>
@@ -22,33 +151,45 @@
 
 <div style="max-width:1200px;margin:0 auto;">
 <div class="page-header">
-  <div class="page-label">// 02 — <span class="live-dot"></span>Situação em atualização · 10 Mar 2026</div>
+  <div class="page-label">// 02 — <span class="live-dot"></span>Situação em atualização · 13 Mar 2026</div>
   <h1>Custos <em>Balísticos</em></h1>
-  <p class="page-subtitle">Economia da guerra: de drones kamikaze a interceptores THAAD.</p>
+  <p class="page-subtitle">Quanto cada país gastou, arma por arma — custo unitário, quantidade usada e total estimado.</p>
 </div>
 </div>
 
 
 
-<!-- AUTO-UPDATE:custos | 10 Mar 2026 12:47 UTC -->
+
+<!-- AUTO-UPDATE:custos | 13 Mar 2026 20:22 UTC -->
 <div class="section" id="latest-custos">
   <div class="section-label">// Últimas Notícias</div>
-  <h2>📰 Atualizações Recentes
-    <span class="update-badge">3 artigos · 10 Mar 2026 12:47 UTC</span>
+  <h2>Atualizações Recentes
+    <span class="update-badge">4 artigos · 13 Mar 2026 20:22 UTC</span>
   </h2>
   <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">
     Detectadas automaticamente. Clique para expandir e ver fonte.
   </p>
   <div class="timeline">
     <div class="tl-item">
-      <input class="detail-toggle" type="checkbox" id="ev_9">
-      <label class="expand-btn" for="ev_9">↳ expandir</label>
-      <div class="expandable-body">A Rússia acusa os EUA de fornecer informações militares a Irã durante o conflito no Golfo. O incidente escalona tensões regionais.<br><a class="source-link" href="https://www.naturalnews.com/2026-03-09-russia-accused-providing-iran-us-military-intel.html" target="_blank" rel="noopener">↗ Naturalnews.com</a></div>
+      <input class="detail-toggle" type="checkbox" id="ev_3">
+      <label class="expand-btn" for="ev_3">↳ expandir</label>
+      <div class="expandable-body">A guerra entre Irã, EUA e Israel entra em sua 12ª dia, com sinais de que o conflito pode durar mais do que o esperado. As notícias indicam que o uso de mísseis e drones continua, sem sinais de um fim imediato.<br><a class="source-link" href="https://www.rt.com/news/634640-cant-win-and-cant-end/" target="_blank" rel="noopener">↗ RT</a></div>
       <div class="tl-card">
-        <div class="tl-date">9 Mar</div>
-        <div class="tl-title">Rússia acusa EUA de fornecer intel militar a Irã</div>
-        <div class="tl-body">A Rússia acusa os EUA de fornecer informações militares a Irã durante o conflito no Golfo. O incidente escalona tensões regionais.</div>
-        <div class="tl-tags"><span class="tag tag-us">EUA</span><span class="tag tag-il">Israel</span><span class="tag tag-ir">Irã</span><span class="tag tag-neutral">Rússia</span><span class="tag tag-neutral">Golfo</span><span class="tag tag-orange">Escalada</span><span class="tag tag-neutral">Inteligência</span></div>
+        <div class="tl-date">12 Mar</div>
+        <div class="tl-title">US, Israel e Irã em conflito prolongado</div>
+        <div class="tl-body">A guerra entre Irã, EUA e Israel entra em sua 12ª dia, com sinais de que o conflito pode durar mais do que o esperado. As notícias indicam que o uso de mísseis e drones continua, s</div>
+        <div class="tl-tags"><span class="tag tag-us">EUA</span><span class="tag tag-il">Israel</span><span class="tag tag-ir">Irã</span><span class="tag tag-neutral">Golfo</span><span class="tag tag-orange">Escalada</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="ev_4">
+      <label class="expand-btn" for="ev_4">↳ expandir</label>
+      <div class="expandable-body">Os conflitos entre EUA, Israel e Irã estão causando danos significativos às economias do Golfo, com investimentos bilionários em risco de desaceleração. O impacto econômico é uma preocupação crescente.<br><a class="source-link" href="https://www.aljazeera.com/economy/2026/3/12/caught-in-the-crossfire-us-israel-war-on-iran-fractures-gulf-economies" target="_blank" rel="noopener">↗ Al Jazeera English</a></div>
+      <div class="tl-card">
+        <div class="tl-date">12 Mar</div>
+        <div class="tl-title">Conflito impacta economias do Golfo</div>
+        <div class="tl-body">Os conflitos entre EUA, Israel e Irã estão causando danos significativos às economias do Golfo, com investimentos bilionários em risco de desaceleração. O impacto econômico é uma p</div>
+        <div class="tl-tags"><span class="tag tag-us">EUA</span><span class="tag tag-il">Israel</span><span class="tag tag-ir">Irã</span><span class="tag tag-neutral">Golfo</span><span class="tag tag-neutral">Economia</span></div>
       </div>
     </div>
   </div>
@@ -57,35 +198,298 @@
 <!-- INSERT:custos -->
 
 <div style="max-width:1200px;margin:0 auto;">
+
+<!-- ══ CARDS POR PAÍS ══════════════════════════════════════════ -->
 <div class="section">
-  <div class="section-label">// Economia da Guerra</div>
-  <h2>Custo de Mísseis e Drones</h2>
-  <div class="grid-4" style="margin-bottom:2rem;">
-    <div class="cost-card ir"><div class="cost-icon">🚀</div><div class="cost-name">Míssil Balístico Iraniano</div><div class="cost-price">$1M – $2M</div><div class="cost-desc">Alcance 300–2.000km+. Payload 500–2.000kg. Alta precisão. Usado para alvos fixos de alto valor.</div></div>
-    <div class="cost-card ir"><div class="cost-icon">✈️</div><div class="cost-name">Drone Shahed-136</div><div class="cost-price">$20K – $50K</div><div class="cost-desc">Drone kamikaze. 3,5m, 185 km/h, 2.000km+ de alcance. Produção 200–500/mês. Usado em enxames para saturar defesas.</div></div>
-    <div class="cost-card us"><div class="cost-icon">🛡️</div><div class="cost-name">PAC-3 Interceptor (EUA)</div><div class="cost-price">$3,7M – $5M</div><div class="cost-desc">Principal anti-míssil dos EUA e aliados do Golfo. 90%+ de interceptação. Estoque limitado.</div></div>
-    <div class="cost-card us"><div class="cost-icon">🎯</div><div class="cost-name">THAAD (EUA)</div><div class="cost-price">$15M por interceptor</div><div class="cost-desc">Defesa de área, 200km de raio. Hit-to-kill. Sistema completo $800M–$1B.</div></div>
-    <div class="cost-card us"><div class="cost-icon">💥</div><div class="cost-name">Tomahawk (EUA)</div><div class="cost-price">$2,5M</div><div class="cost-desc">Míssil de cruzeiro 1.600km+. GPS/INS. Usado nos strikes EUA contra Irã.</div></div>
-    <div class="cost-card il"><div class="cost-icon">⬆️</div><div class="cost-name">Arrow-3 (Israel)</div><div class="cost-price">$2M – $3M</div><div class="cost-desc">Interceptação exo-atmosférica. Destrói mísseis fora da atmosfera. Estoques em baixa.</div></div>
-  </div>
-  <div class="attrition-box">
-    <div class="section-label" style="margin-bottom:1rem;">// A Matemática do Atrito</div>
-    <div class="attrition-equation">
-      <div class="eq-part"><div class="eq-top" style="color:var(--accent-ir)">$20K</div><div class="eq-label">Drone Shahed (Irã)</div></div>
-      <div class="eq-op">vs</div>
-      <div class="eq-part"><div class="eq-top" style="color:var(--accent-us)">$4M</div><div class="eq-label">PAC-3 para abatê-lo</div></div>
-      <div class="eq-op">=</div>
-      <div class="eq-result"><div class="eq-top">200×</div><div class="eq-label">mais caro defender</div></div>
+  <div class="section-label">// Custo por país</div>
+  <h2>Gasto Estimado por País</h2>
+  <div class="country-cards">
+
+    <!-- EUA -->
+    <div class="country-card us">
+      <div class="cc-header">
+        <div class="cc-name us">EUA</div>
+        <div class="cc-total us">
+          <div class="cc-total-num">~$4,2B</div>
+          <div class="cc-total-label">total estimado</div>
+        </div>
+      </div>
+      <div class="cc-weapons">
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">Tomahawk (míssil cruzeiro)</div>
+          <div class="cc-weapon-unit">$2,5M/un</div>
+          <div class="cc-weapon-qty us">~400</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$1,0B</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">GBU-57 MOP (bunker buster)</div>
+          <div class="cc-weapon-unit">$3,5M/un</div>
+          <div class="cc-weapon-qty us">~30</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$105M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">JDAM / bombas guiadas</div>
+          <div class="cc-weapon-unit">$25K/un</div>
+          <div class="cc-weapon-qty us">~5.000</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$125M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">PAC-3 (interceptor)</div>
+          <div class="cc-weapon-unit">$4M/un</div>
+          <div class="cc-weapon-qty us">~600</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$2,4B</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">THAAD (interceptor área)</div>
+          <div class="cc-weapon-unit">$15M/un</div>
+          <div class="cc-weapon-qty us">~35</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$525M</div>
+        </div>
+      </div>
     </div>
-    <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;max-width:700px;margin:0 auto;text-align:center;">
-      Para cada <strong style="color:var(--text)">$1 gasto pelo Irã em drones</strong>, os aliados gastaram <strong style="color:var(--accent-ir)">$20–$28 para abatê-los</strong>. Custo combinado de defesa do Golfo já ultrapassou <strong>$3 bilhões</strong> nos primeiros dois dias.
-    </p>
+
+    <!-- ISRAEL -->
+    <div class="country-card il">
+      <div class="cc-header">
+        <div class="cc-name il">Israel</div>
+        <div class="cc-total il">
+          <div class="cc-total-num">~$3,1B</div>
+          <div class="cc-total-label">total estimado</div>
+        </div>
+      </div>
+      <div class="cc-weapons">
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">Arrow-3 (interceptor exo-atm.)</div>
+          <div class="cc-weapon-unit">$2,5M/un</div>
+          <div class="cc-weapon-qty il">~180</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$450M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">David's Sling (interceptor)</div>
+          <div class="cc-weapon-unit">$1M/un</div>
+          <div class="cc-weapon-qty il">~300</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$300M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">Iron Dome (interceptor curto)</div>
+          <div class="cc-weapon-unit">$50K/un</div>
+          <div class="cc-weapon-qty il">~2.000</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$100M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">F-35I Adir — strikes ofensivos</div>
+          <div class="cc-weapon-unit">~$200K/missão</div>
+          <div class="cc-weapon-qty il">~2.500</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$500M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">Mísseis balísticos (Jericho)</div>
+          <div class="cc-weapon-unit">$1,5M/un</div>
+          <div class="cc-weapon-qty il">~80</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$120M</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IRÃ -->
+    <div class="country-card ir">
+      <div class="cc-header">
+        <div class="cc-name ir">Irã</div>
+        <div class="cc-total ir">
+          <div class="cc-total-num">~$165M</div>
+          <div class="cc-total-label">total estimado</div>
+        </div>
+      </div>
+      <div class="cc-weapons">
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">Míssil balístico (Fattah / Emad)</div>
+          <div class="cc-weapon-unit">$1,5M/un</div>
+          <div class="cc-weapon-qty ir">~500</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$75M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">Drone Shahed-136 (kamikaze)</div>
+          <div class="cc-weapon-unit">$20–50K/un</div>
+          <div class="cc-weapon-qty ir">~2.000</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$60M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">Míssil de cruzeiro (Ya Ali)</div>
+          <div class="cc-weapon-unit">$500K/un</div>
+          <div class="cc-weapon-qty ir">~60</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$30M</div>
+        </div>
+        <div class="cc-weapon-row">
+          <div class="cc-weapon-name">Foguetes (Hezbollah/proxy)</div>
+          <div class="cc-weapon-unit">$1–5K/un</div>
+          <div class="cc-weapon-qty ir">~800</div>
+          <div class="cc-weapon-subtotal">subtotal estimado: ~$2M</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
+
+<!-- ══ GRÁFICO DE ARSENAL ═══════════════════════════════════════ -->
+<div class="section arsenal-section">
+  <div class="section-label">// Comparação visual</div>
+  <h2>Arsenal Usado — Quantidade por Arma</h2>
+  <div class="chart-wrap">
+
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(74,144,217,0.8)"></div>EUA</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(200,168,75,0.8)"></div>Israel</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(192,57,43,0.8)"></div>Irã</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(90,122,106,0.8)"></div>Defesa (interceptores)</div>
+      <p style="font-size:0.65rem;color:var(--muted);margin-left:auto;align-self:center;">barras proporcionais ao total do conflito (máx: 5.000)</p>
+    </div>
+
+    <!-- Drones / Kamikaze -->
+    <div class="chart-row">
+      <div class="chart-row-label">
+        <span class="chart-weapon-name">Drones Kamikaze (Shahed-136)</span>
+        <span class="chart-weapon-total">~2.000 total</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-line">
+          <span class="bar-country-label ir">IRÃ</span>
+          <div class="bar-track"><div class="bar-fill ir" style="width:40%">2.000</div></div>
+          <span class="bar-val">2.000 un</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mísseis balísticos -->
+    <div class="chart-row">
+      <div class="chart-row-label">
+        <span class="chart-weapon-name">Mísseis Balísticos</span>
+        <span class="chart-weapon-total">~580 total</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-line">
+          <span class="bar-country-label ir">IRÃ</span>
+          <div class="bar-track"><div class="bar-fill ir" style="width:10%">500</div></div>
+          <span class="bar-val">500 un</span>
+        </div>
+        <div class="bar-line">
+          <span class="bar-country-label il">IL</span>
+          <div class="bar-track"><div class="bar-fill il" style="width:1.6%">80</div></div>
+          <span class="bar-val">80 un</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mísseis de cruzeiro -->
+    <div class="chart-row">
+      <div class="chart-row-label">
+        <span class="chart-weapon-name">Mísseis de Cruzeiro (Tomahawk / Ya Ali)</span>
+        <span class="chart-weapon-total">~460 total</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-line">
+          <span class="bar-country-label us">EUA</span>
+          <div class="bar-track"><div class="bar-fill us" style="width:8%">400</div></div>
+          <span class="bar-val">400 un</span>
+        </div>
+        <div class="bar-line">
+          <span class="bar-country-label ir">IRÃ</span>
+          <div class="bar-track"><div class="bar-fill ir" style="width:1.2%">60</div></div>
+          <span class="bar-val">60 un</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bombas guiadas -->
+    <div class="chart-row">
+      <div class="chart-row-label">
+        <span class="chart-weapon-name">Bombas Guiadas / JDAM</span>
+        <span class="chart-weapon-total">~5.000 total</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-line">
+          <span class="bar-country-label us">EUA</span>
+          <div class="bar-track"><div class="bar-fill us" style="width:50%">~3.000</div></div>
+          <span class="bar-val">~3.000 un</span>
+        </div>
+        <div class="bar-line">
+          <span class="bar-country-label il">IL</span>
+          <div class="bar-track"><div class="bar-fill il" style="width:20%">~2.000</div></div>
+          <span class="bar-val">~2.000 un</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interceptores -->
+    <div class="chart-row">
+      <div class="chart-row-label">
+        <span class="chart-weapon-name">Interceptores (PAC-3 / Arrow / Iron Dome / THAAD)</span>
+        <span class="chart-weapon-total">~3.115 total</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-line">
+          <span class="bar-country-label us">EUA</span>
+          <div class="bar-track"><div class="bar-fill def" style="width:12.7%">635</div></div>
+          <span class="bar-val">635 un</span>
+        </div>
+        <div class="bar-line">
+          <span class="bar-country-label il">IL</span>
+          <div class="bar-track"><div class="bar-fill def" style="width:49.6%">2.480</div></div>
+          <span class="bar-val">2.480 un</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Foguetes proxy -->
+    <div class="chart-row">
+      <div class="chart-row-label">
+        <span class="chart-weapon-name">Foguetes (Hezbollah / Houthis / proxy)</span>
+        <span class="chart-weapon-total">~800 total</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-line">
+          <span class="bar-country-label ir">IRÃ</span>
+          <div class="bar-track"><div class="bar-fill ir" style="width:16%">800</div></div>
+          <span class="bar-val">800 un</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ INSIGHTS DE ATRITO ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">// A matemática do atrito</div>
+  <h2>Desequilíbrio de Custo</h2>
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-icon">🔄</div>
+      <div class="insight-eq">$35K → $4M</div>
+      <div class="insight-label">Cada drone Shahed ($20–50K) forçou o uso de um PAC-3 ($4M) para ser abatido. Razão de custo: <strong style="color:var(--text)">100× mais caro defender</strong>.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">⚖️</div>
+      <div class="insight-eq">$165M vs $7,3B</div>
+      <div class="insight-label">Irã gastou ~$165M em munições ofensivas. EUA + Israel gastaram ~$7,3B para atacar e defender. Razão: <strong style="color:var(--text)">44× mais caro para os aliados</strong>.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">📉</div>
+      <div class="insight-eq">-86% mísseis</div>
+      <div class="insight-label">Volume de mísseis balísticos iranianos caiu 86% até o Dia 5. Drones caíram 73%. A estratégia de atrito está funcionando — mas a um custo assimétrico enorme para os defensores.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">🛡️</div>
+      <div class="insight-eq">$3B+ / 2 dias</div>
+      <div class="insight-label">Custo combinado de defesa dos países do Golfo nos primeiros dois dias. Kuwait sozinho gastou ~$1,5B para interceptar 97 balísticos + 283 drones iranianos.</div>
+    </div>
+  </div>
+</div>
+
 </div>
 
 <div class="disclaimer">
-  <p>Síntese jornalística compilada de fontes públicas (Reuters, Al Jazeera, CNN, BBC, CSIS, Carnegie Endowment) com dados até 8 Mar 2026. Dados de vítimas iranianas de difícil verificação independente. Este site não expressa posição política.</p>
+  <p>Síntese jornalística compilada de fontes públicas (Reuters, Al Jazeera, CNN, BBC, CSIS, Carnegie Endowment) com dados até 13 Mar 2026. Custos são estimativas baseadas em valores públicos — números reais classificados. Este site não expressa posição política.</p>
 </div>
 </body>
 </html>

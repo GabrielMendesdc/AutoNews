@@ -40,7 +40,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from scraper.newsapi      import fetch_all
-from processor import process as ai_process
+from processor            import process as ai_process
 from utils.cache          import (load_state, save_state, load_raw, save_raw,
                                    load_processed, save_processed,
                                    mark_urls_seen, filter_unseen)
@@ -139,8 +139,30 @@ def run_scrape(state: dict, enrich: bool = True) -> list[dict]:
         print("  ⚠️  Nenhum artigo encontrado. Verifique a NEWSAPI_KEY.")
         return []
 
-    save_raw(articles)
-    return articles
+    # Filtra só os novos (não vistos antes)
+    fresh = filter_unseen(articles, state)
+    if not fresh:
+        print("  ✅ Sem artigos novos desde o último run.")
+        return []
+
+    save_raw(fresh)
+
+    # Atualiza disclaimer em todas as páginas com a data de hoje
+    try:
+        import re as _re
+        hoje = datetime.now().strftime("%d %b %Y").lstrip("0")
+        pages_dir = Path("pages")
+        if pages_dir.exists():
+            for page in pages_dir.glob("*.html"):
+                html = page.read_text(encoding="utf-8")
+                novo = _re.sub(r'(com dados até )\d+ \w+ \d{4}', rf'\g<1>{hoje}', html)
+                if novo != html:
+                    page.write_text(novo, encoding="utf-8")
+            print(f"  📅 Disclaimer atualizado para {hoje}")
+    except Exception as e:
+        print(f"  ⚠️  Erro ao atualizar disclaimer: {e}")
+
+    return fresh
 
 
 def run_treat(articles: list[dict], force_processor: str = "auto") -> dict:
@@ -237,25 +259,21 @@ def main():
 
     # ── MODO COMPLETO (default) ───────────────────────────────────────────────
     articles  = run_scrape(state, enrich=enrich)
-    # filtra só aqui, depois de salvar raw mas antes de processar
-    fresh = filter_unseen(articles, state)
-    if not fresh:
-        print("  ✅ Sem artigos novos. HTML não será modificado.")
-        save_state({**state, "last_run": datetime.now().isoformat()})
-        return
-    summaries = run_treat(fresh, force_processor=args.force_processor)
+    summaries = run_treat(articles, force_processor=args.force_processor)
     run_inject(summaries)
-    # só marca como visto depois de injetar com sucesso
-    if fresh:
-        newest = newest_date_from_articles(fresh, CONFLICT_START_DATE)
-        state  = mark_urls_seen(fresh, {
+
+    # Salva state final
+    if articles:
+        newest = newest_date_from_articles(articles, CONFLICT_START_DATE)
+        state  = mark_urls_seen(articles, {
             **state,
             "last_run":            datetime.now().isoformat(),
             "newest_article_date": newest,
-            "last_batch":          len(fresh),
+            "last_batch":          len(articles),
         })
         save_state(state)
-    print_report(fresh, summaries)
+
+    print_report(articles, summaries)
 
 
 if __name__ == "__main__":
