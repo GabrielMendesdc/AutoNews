@@ -133,7 +133,8 @@ def run_scrape(state: dict, enrich: bool = True) -> list[dict]:
     print("─" * 40)
 
     from_date = get_from_date(state)
-    articles  = fetch_all(from_date, enrich=enrich)
+    seen_urls = set(state.get("seen_urls", []))
+    articles  = fetch_all(from_date, enrich=enrich, seen_urls=seen_urls)
 
     if not articles:
         print("  ⚠️  Nenhum artigo encontrado. Verifique a NEWSAPI_KEY.")

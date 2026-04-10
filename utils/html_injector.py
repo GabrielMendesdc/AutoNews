@@ -46,11 +46,12 @@ def _build_tl_card(event: dict, idx: int) -> str:
         src = event.get("source", "fonte")
         source_html = f'<a class="source-link" href="{event["url"]}" target="_blank" rel="noopener">↗ {src}</a>'
 
-    body = (event.get("body") or "")[:300]
+    body   = (event.get("body")   or "")[:300]
+    detail = (event.get("detail") or event.get("full_text") or body)[:1200]
     return f"""    <div class="tl-item">
       <input class="detail-toggle" type="checkbox" id="ev_{idx}">
       <label class="expand-btn" for="ev_{idx}">↳ expandir</label>
-      <div class="expandable-body">{body}<br>{source_html}</div>
+      <div class="expandable-body">{detail}</div>
       <div class="tl-card">
         <div class="tl-date">{event.get("date","")}</div>
         <div class="tl-title">{event.get("title","")}</div>
