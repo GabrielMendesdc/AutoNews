@@ -47,7 +47,8 @@ RESPONDA APENAS COM JSON VÁLIDO — sem texto antes ou depois, sem markdown, se
     {{
       "date": "D Mês em português (ex: 7 Mar)",
       "title": "Manchete em português, máx 100 chars",
-      "body": "Resumo em 2-3 frases em português. Inclua números, locais e atores.",
+      "body": "Resumo em 3-4 frases em português. Inclua números, locais, atores e consequências.",
+      "detail": "Parágrafo detalhado em português com 6-8 frases explicando contexto, como aconteceu, reações e impacto. Use o texto completo da fonte.",
       "tags": {valid_tags},
       "section": "{category}",
       "url": "url do artigo original",
@@ -124,11 +125,11 @@ def is_available() -> bool:
         return False
 
 
-def _build_context(articles: list, limit: int = 4) -> str:
+def _build_context(articles: list, limit: int = 5) -> str:
     sorted_arts = sorted(articles, key=lambda a: a.get("published_at", ""), reverse=True)
     parts = []
     for i, a in enumerate(sorted_arts[:limit], 1):
-        body = (a.get("full_text") or a.get("content") or a.get("description") or "")[:200]
+        body = (a.get("full_text") or a.get("content") or a.get("description") or "")[:600]
         parts.append(
             f"[{i}] {a.get('source','')} | {a.get('published_at','')[:10]}\n"
             f"Título: {a.get('title','')}\n"
@@ -145,7 +146,7 @@ def _call_ollama(prompt: str) -> dict | None:
         "stream": False,
         "options": {
             "temperature": 0.15,
-            "num_predict": 600,
+            "num_predict": 1000,
             "num_ctx":     2048,
         },
         "format": "json",
