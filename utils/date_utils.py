@@ -61,6 +61,14 @@ def format_date_pt(iso_date: str) -> str:
         return iso_date[:10]
 
 
+def strftime_pt(dt: datetime, fmt: str) -> str:
+    """strftime com o mês abreviado em português ('9 Dec 2026' → '9 Dez 2026')."""
+    s = dt.strftime(fmt)
+    for en, pt in MONTH_PT.items():
+        s = s.replace(en, pt)
+    return s
+
+
 def newest_date_from_articles(articles: list[dict], fallback: str) -> str:
     """Retorna a data mais recente de uma lista de artigos (YYYY-MM-DD)."""
     dates = []

@@ -5,6 +5,7 @@ from datetime import datetime
 
 CACHE_DIR          = Path(__file__).parent.parent / "cache"
 RAW_CACHE          = CACHE_DIR / "raw_articles.json"
+RAW_CACHE_MAX      = 1500   # artigos brutos guardados (os mais recentes); o resto já foi processado
 PROCESSED_CACHE    = CACHE_DIR / "processed_articles.json"
 PIPELINE_STATE     = CACHE_DIR / "pipeline_state.json"
 
@@ -35,9 +36,10 @@ def save_state(state: dict):
 
 def mark_urls_seen(new_articles: list[dict], state: dict) -> dict:
     """Adiciona URLs ao set de vistas. Limita a 5000 entradas."""
-    prev = set(state.get("seen_urls", []))
-    new  = {a["url"] for a in new_articles if a.get("url")}
-    merged = list(prev | new)[-5000:]
+    # Mantém a ORDEM (antigas → novas) para que o corte descarte as mais antigas.
+    # (Antes usava set(), e o corte em 5000 jogava fora URLs aleatórias.)
+    ordered = list(state.get("seen_urls", [])) + [a["url"] for a in new_articles if a.get("url")]
+    merged  = list(dict.fromkeys(ordered))[-5000:]
     return {**state, "seen_urls": merged, "total_seen": len(merged)}
 
 
@@ -63,7 +65,7 @@ def save_raw(articles: list[dict], accumulate: bool = True):
         existing = _read(RAW_CACHE) or []
         existing_urls = {a.get("url") for a in existing}
         new_only = [a for a in articles if a.get("url") not in existing_urls]
-        combined = existing + new_only
+        combined = (existing + new_only)[-RAW_CACHE_MAX:]
         _write(RAW_CACHE, combined)
         print(f"  💾 +{len(new_only)} novos ({len(combined)} total) → {RAW_CACHE}")
     else:

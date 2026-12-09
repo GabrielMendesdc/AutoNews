@@ -3,8 +3,11 @@ Injeta eventos processados nas páginas HTML estáticas.
 Cada página tem um marcador <!-- AUTO-UPDATE:nome_secao --> onde o bloco é injetado.
 """
 import re
+import html as html_lib
 from pathlib import Path
 from datetime import datetime, timezone
+
+from utils.date_utils import strftime_pt
 
 PAGES_DIR = Path(__file__).parent.parent / "pages"
 
@@ -32,30 +35,50 @@ SECTION_PAGE_MAP = {
 }
 
 
+def _esc(value) -> str:
+    """Escapa texto vindo de notícias/LLM antes de ir pro HTML (evita XSS)."""
+    return html_lib.escape(str(value or ""), quote=True)
+
+
+def _safe_url(url) -> str:
+    """Só aceita http(s); qualquer outra coisa (javascript:, data:...) vira vazio."""
+    url = str(url or "").strip()
+    return _esc(url) if url.lower().startswith(("http://", "https://")) else ""
+
+
 def _tags_html(tags: list[str]) -> str:
     return "".join(
-        f'<span class="tag {TAG_CLASS_MAP.get(t, "tag-neutral")}">{t}</span>'
+        f'<span class="tag {TAG_CLASS_MAP.get(t, "tag-neutral")}">{_esc(t)}</span>'
         for t in (tags or [])
     )
 
 
-def _build_tl_card(event: dict, idx: int) -> str:
+def _stamp_header(html: str) -> str:
+    """Atualiza 'Situação em atualização · <data>' com a data de hoje em PT."""
+    return re.sub(r'(Situação em atualização · )[^\<"]+',
+                  rf'\g<1>{strftime_pt(datetime.now(), "%d %b %Y")}', html)
+
+
+def _build_tl_card(event: dict, idx: int, section: str = "") -> str:
     tags_html   = _tags_html(event.get("tags", []))
     source_html = ""
-    if event.get("url"):
-        src = event.get("source", "fonte")
-        source_html = f'<a class="source-link" href="{event["url"]}" target="_blank" rel="noopener">↗ {src}</a>'
+    url = _safe_url(event.get("url"))
+    if url:
+        src = _esc(event.get("source") or "fonte")
+        source_html = f'<br><a class="source-link" href="{url}" target="_blank" rel="noopener">↗ {src}</a>'
 
     body   = (event.get("body")   or "")[:300]
     detail = (event.get("detail") or event.get("full_text") or body)[:1200]
+    # Prefixo "auto_<seção>_" evita colidir com os ids ev_N dos cards estáticos
+    ev_id  = f"auto_{section}_{idx}" if section else f"auto_{idx}"
     return f"""    <div class="tl-item">
-      <input class="detail-toggle" type="checkbox" id="ev_{idx}">
-      <label class="expand-btn" for="ev_{idx}">↳ expandir</label>
-      <div class="expandable-body">{detail}</div>
+      <input class="detail-toggle" type="checkbox" id="{ev_id}">
+      <label class="expand-btn" for="{ev_id}">↳ expandir</label>
+      <div class="expandable-body">{_esc(detail)}{source_html}</div>
       <div class="tl-card">
-        <div class="tl-date">{event.get("date","")}</div>
-        <div class="tl-title">{event.get("title","")}</div>
-        <div class="tl-body">{body[:180]}</div>
+        <div class="tl-date">{_esc(event.get("date"))}</div>
+        <div class="tl-title">{_esc(event.get("title"))}</div>
+        <div class="tl-body">{_esc(body[:180])}</div>
         <div class="tl-tags">{tags_html}</div>
       </div>
     </div>"""
@@ -82,12 +105,12 @@ def inject_into_page(section: str, summary: dict, now_str: str, base_idx: int = 
     # Ordena mais recente primeiro
     events_sorted = sorted(
         events,
-        key=lambda e: e.get("date", ""),
+        key=lambda e: e.get("_iso") or "",
         reverse=True
     )
 
     cards_html = "\n".join(
-        _build_tl_card(ev, base_idx + i) for i, ev in enumerate(events_sorted[:10])
+        _build_tl_card(ev, base_idx + i, section) for i, ev in enumerate(events_sorted[:10])
     )
 
     html = page_path.read_text(encoding="utf-8")
@@ -109,8 +132,7 @@ def inject_into_page(section: str, summary: dict, now_str: str, base_idx: int = 
         else:
             html = html.replace('id="main-timeline">',
                                 f'id="main-timeline">\n{new_cards}', 1)
-        html = re.sub(r'(Situação em atualização · )[^\<"]+',
-                      rf'\g<1>{datetime.now().strftime("%d %b %Y")}', html)
+        html = _stamp_header(html)
         page_path.write_text(html, encoding="utf-8")
         print(f"  ✅ timeline.html atualizado — {len(events_sorted)} evento(s) no topo")
         return True
@@ -150,11 +172,7 @@ def inject_into_page(section: str, summary: dict, now_str: str, base_idx: int = 
         )
 
     # Atualiza timestamp no header da página
-    html = re.sub(
-        r'(Situação em atualização · )[^\<"]+',
-        rf'\g<1>{datetime.now().strftime("%d %b %Y")}',
-        html,
-    )
+    html = _stamp_header(html)
 
     page_path.write_text(html, encoding="utf-8")
     print(f"  ✅ {page_file} atualizado — {len(events_sorted)} evento(s)")
@@ -163,147 +181,110 @@ def inject_into_page(section: str, summary: dict, now_str: str, base_idx: int = 
 
 def inject_all(summaries: dict):
     """Injeta todos os resumos. Alvos usa lógica especial por atacante/categoria."""
-    """Injeta todos os resumos nas páginas correspondentes."""
-    now_str = datetime.now(timezone.utc).strftime("%d %b %Y %H:%M UTC")
+    now_str = strftime_pt(datetime.now(timezone.utc), "%d %b %Y %H:%M UTC")
     base_idx = 0
     updated = 0
     for section, summary in summaries.items():
+        if section == "alvos" and isinstance(summary, dict) and summary.get("new_targets"):
+            if inject_alvos(summary, PAGES_DIR / SECTION_PAGE_MAP["alvos"]):
+                updated += 1
+            continue
         if isinstance(summary, dict) and summary.get("new_events"):
             ok = inject_into_page(section, summary, now_str, base_idx)
             if ok:
                 updated += 1
                 base_idx += len(summary.get("new_events", []))
+    # Página inicial do monitor: reflete a data da última atualização real
+    if updated:
+        index = PAGES_DIR / "index.html"
+        if index.exists():
+            html = index.read_text(encoding="utf-8")
+            new  = _stamp_header(html)
+            if new != html:
+                index.write_text(new, encoding="utf-8")
     print(f"\n  📄 {updated} página(s) HTML atualizada(s)")
 
 
 # ── ALVOS PAGE SPECIAL INJECTION ──────────────────────────────────────────────
 
-ATACANTE_CAT_ID = {
-    "EUA":       "us",
-    "Israel":    "il",
-    "Irã":       "ir",
-    "Hezbollah": "hzb",
-}
-
-CAT_ID = {
-    "militar":        "militar",
-    "nuclear":        "nuclear",
-    "infraestrutura": "infra",
-    "civil":          "civil",
-}
+ATACANTE_CAT_ID = {"EUA": "us", "Israel": "il", "Irã": "ir", "Hezbollah": "hzb"}
+CAT_ID = {"militar": "militar", "nuclear": "nuclear", "infraestrutura": "infra", "civil": "civil"}
+MAX_AUTO_PER_CAT = 4   # itens automáticos por categoria; os mais antigos saem
 
 
 def _build_target_item(target: dict) -> str:
     src_html = ""
-    if target.get("url"):
-        src_html = f'<a href="{target["url"]}" target="_blank" rel="noopener">↗ {target.get("source","fonte")}</a>'
+    url = _safe_url(target.get("url"))
+    if url:
+        src = _esc(target.get("source") or "fonte")
+        src_html = f' · <a class="source-link" href="{url}" target="_blank" rel="noopener">↗ {src}</a>'
     return (
-        f'<div class="target-item new">'
-        f'<div class="target-item-name">{target.get("nome","")}</div>'
-        f'<div class="target-item-meta">{target.get("descricao","")}</div>'
-        f'<div class="target-item-date">{target.get("date","")} {src_html}</div>'
+        f'<div class="target-item" data-auto="1">'
+        f'<div class="target-item-name">{_esc(target.get("nome"))}</div>'
+        f'<div class="target-item-meta">{_esc(target.get("descricao"))}</div>'
+        f'<div class="target-item-date">{_esc(target.get("date"))}{src_html}</div>'
         f'</div>'
     )
 
 
+def _category_span(html: str, cat_key: str) -> tuple[int, int] | None:
+    """(início, fim) do bloco <div class="target-category" id="cat-..."> … </div>."""
+    m = re.search(rf'<div class="target-category" id="{re.escape(cat_key)}">', html)
+    if not m:
+        return None
+    depth, i = 0, m.start()
+    for tag in re.finditer(r"<div\b|</div>", html[m.start():]):
+        depth += 1 if tag.group().startswith("<div") else -1
+        if depth == 0:
+            return m.start(), m.start() + tag.end()
+    return None
+
+
 def inject_alvos(summary: dict, page_path: Path) -> bool:
     """
-    Injeta novos alvos diretamente nas categorias corretas do alvos.html.
-    Também atualiza os contadores e os textos de summary por atacante.
+    Insere novos alvos no topo da categoria certa do alvos.html (escapados, sem
+    duplicar, no máx. MAX_AUTO_PER_CAT automáticos por categoria) e atualiza o
+    contador. Os itens curados à mão nunca são removidos.
     """
     if not page_path.exists():
         print(f"  ⚠️  alvos.html não encontrado: {page_path}")
         return False
 
     html = page_path.read_text(encoding="utf-8")
-    changed = False
-
-    # ── Injeta novos alvos nas categorias ─────────────────────────────────────
-    for target in summary.get("new_targets", []):
-        atk = target.get("atacante", "")
-        cat = target.get("categoria", "")
-        atk_id = ATACANTE_CAT_ID.get(atk)
-        cat_id = CAT_ID.get(cat)
-
+    added = 0
+    for t in summary.get("new_targets", []):
+        atk_id, cat_id = ATACANTE_CAT_ID.get(t.get("atacante")), CAT_ID.get(t.get("categoria"))
         if not atk_id or not cat_id:
             continue
+        span = _category_span(html, f"cat-{atk_id}-{cat_id}")
+        if not span:
+            continue
+        block = html[span[0]:span[1]]
 
-        container_id = f'id="cat-{atk_id}-{cat_id}"'
-        if container_id not in html:
+        # já existe? (mesma URL na página ou mesmo nome na categoria)
+        url = _safe_url(t.get("url"))
+        name = _esc(t.get("nome")).lower()
+        if (url and f'href="{url}"' in html) or (name and f'>{name}<' in block.lower()):
             continue
 
-        # Insere o novo item antes do primeiro </div> de fechamento da categoria
-        new_item = _build_target_item(target)
-        # Acha o container e injeta depois do cat-header
-        pattern = rf'(<div class="target-category" {re.escape(container_id)}>.*?</div>)'
-        cat_header_end = f'id="cat-{atk_id}-{cat_id}">'
-        insert_after = f'</div>\n        '  # fecha cat-header
+        block = re.sub(r'\s*<div class="cat-empty">.*?</div>', "", block, count=1, flags=re.S)
+        header_end = block.index("</div>", block.index('class="cat-header"')) + len("</div>")
+        block = block[:header_end] + "\n        " + _build_target_item(t) + block[header_end:]
 
-        # Estratégia simples: injeta após o bloco cat-header
-        cat_block_start = html.find(f'id="cat-{atk_id}-{cat_id}"')
-        if cat_block_start == -1:
-            continue
+        # limita os automáticos (os mais novos ficam no topo)
+        autos = list(re.finditer(r'\s*<div class="target-item" data-auto="1">.*?</div></div>', block, flags=re.S))
+        for extra in reversed(autos[MAX_AUTO_PER_CAT:]):
+            block = block[:extra.start()] + block[extra.end():]
 
-        # Acha o fim do cat-header dentro desse bloco
-        header_end = html.find('</div>', cat_block_start)
-        if header_end == -1:
-            continue
-        header_end += len('</div>')
+        n_items = len(re.findall(r'<div class="target-item"', block))
+        block = re.sub(r'(<span class="cat-count">)\d+', rf'\g<1>{n_items}', block, count=1)
+        html = html[:span[0]] + block + html[span[1]:]
+        added += 1
 
-        # Remove .cat-empty se existir (categoria deixa de estar vazia)
-        html = re.sub(
-            rf'(<div class="target-category" id="cat-{atk_id}-{cat_id}">.*?)<div class="cat-empty">.*?</div>',
-            r'\1',
-            html, flags=re.DOTALL, count=1
-        )
-
-        # Injeta o novo item
-        insert_pos = html.find('</div>', html.find(f'id="cat-{atk_id}-{cat_id}"'))
-        insert_pos += len('</div>')
-        html = html[:insert_pos] + '\n        ' + new_item + html[insert_pos:]
-
-        # Atualiza o contador da categoria
-        count_id = f'cat-{atk_id}-{cat_id}'
-        cat_items = len(re.findall(r'class="target-item', html[html.find(f'id="{count_id}"'):html.find(f'id="cat-{atk_id}-', html.find(f'id="{count_id}"') + 1)]))
-        html = re.sub(
-            rf'(id="{count_id}"[^>]*>.*?<span class="cat-count">)\d+',
-            rf'\g<1>{max(cat_items, 1)}',
-            html, flags=re.DOTALL, count=1
-        )
-        changed = True
-
-    # ── Atualiza stats ─────────────────────────────────────────────────────────
-    for upd in summary.get("stat_updates", []):
-        stat_id   = upd.get("stat_id", "")
-        new_val   = upd.get("novo_valor", "")
-        if stat_id and new_val:
-            html, n = re.subn(
-                rf'(<div class="att-stat-num" id="{stat_id}">)[^<]+',
-                rf'\g<1>{new_val}',
-                html, count=1
-            )
-            if n:
-                changed = True
-
-    # ── Atualiza focus-summary ─────────────────────────────────────────────────
-    for upd in summary.get("summary_updates", []):
-        atk    = upd.get("atacante", "")
-        text   = upd.get("summary", "")
-        atk_id = ATACANTE_CAT_ID.get(atk)
-        if atk_id and text:
-            html, n = re.subn(
-                rf'(id="alvos-{atk_id}".*?<div class="focus-summary"[^>]*>)[^<]+',
-                rf'\g<1>{text}',
-                html, flags=re.DOTALL, count=1
-            )
-            if n:
-                changed = True
-
-    if changed:
+    if added:
+        html = _stamp_header(html)
         page_path.write_text(html, encoding="utf-8")
-        n_targets = len(summary.get("new_targets", []))
-        print(f"  ✅ alvos.html atualizado — {n_targets} novo(s) alvo(s)")
+        print(f"  ✅ alvos.html atualizado — {added} novo(s) alvo(s)")
     else:
-        print(f"  ℹ️  alvos.html — sem alterações")
-
-    return True
+        print(f"  ℹ️  alvos.html — nenhum alvo novo")
+    return added > 0

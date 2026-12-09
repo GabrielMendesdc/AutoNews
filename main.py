@@ -44,7 +44,7 @@ from processor            import process as ai_process
 from utils.cache          import (load_state, save_state, load_raw, save_raw,
                                    load_processed, save_processed,
                                    mark_urls_seen, filter_unseen)
-from utils.date_utils     import get_from_date, newest_date_from_articles, CONFLICT_START_DATE
+from utils.date_utils     import get_from_date, newest_date_from_articles, CONFLICT_START_DATE, strftime_pt
 from utils.html_injector  import inject_all
 
 
@@ -151,7 +151,7 @@ def run_scrape(state: dict, enrich: bool = True) -> list[dict]:
     # Atualiza disclaimer em todas as páginas com a data de hoje
     try:
         import re as _re
-        hoje = datetime.now().strftime("%d %b %Y").lstrip("0")
+        hoje = strftime_pt(datetime.now(), "%d %b %Y").lstrip("0")
         pages_dir = Path("pages")
         if pages_dir.exists():
             for page in pages_dir.glob("*.html"):
@@ -260,6 +260,14 @@ def main():
 
     # ── MODO COMPLETO (default) ───────────────────────────────────────────────
     articles  = run_scrape(state, enrich=enrich)
+
+    # Sem artigos novos: NÃO reprocessa o cache antigo nem reinjeta no HTML.
+    # (Antes, run_treat([]) carregava todo o raw_articles.json e republicava
+    #  notícias velhas como "Atualizações Recentes" com a data de hoje.)
+    if not articles:
+        print("\n  ℹ️  Nada novo — páginas HTML mantidas como estão.")
+        return
+
     summaries = run_treat(articles, force_processor=args.force_processor)
     run_inject(summaries)
 

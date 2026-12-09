@@ -86,10 +86,10 @@ SEARCH_QUERIES = [
 
 # ─── Diagnóstico ──────────────────────────────────────────────────────────────
 
-def diagnose() -> bool:
+def diagnose(from_date: str) -> bool:
     print("\n🔬 Diagnóstico NewsAPI...")
     params = {
-        "q": "Iran war 2026", "from": "2026-04-05",
+        "q": "Iran war 2026", "from": from_date,
         "language": "en", "pageSize": 3, "apiKey": NEWSAPI_KEY,
     }
     try:
@@ -298,7 +298,7 @@ def fetch_all(from_date: str, enrich: bool = True,
     pelo processor, o que dá mais controle e evita artigos presos
     numa categoria errada.
     """
-    if not diagnose():
+    if not diagnose(from_date):
         return []
 
     seen_urls = seen_urls or set()

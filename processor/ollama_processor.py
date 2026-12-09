@@ -21,7 +21,7 @@ import time
 import requests
 
 OLLAMA_URL   = "http://localhost:11434/api/generate"
-OLLAMA_MODEL = "qwen2.5:7b"   # mude aqui se usar outro modelo
+OLLAMA_MODEL = "qwen2.5:3b"   # mude aqui se usar outro modelo
 
 SECTION_DESCRIPTIONS = {
     "timeline":   "Linha do Tempo — eventos cronológicos do conflito",
@@ -64,48 +64,27 @@ Regras: máx 3 eventos, máx 2 stats, seja factual e neutro, priorize fatos conc
 
 # Prompt especial para alvos — retorna estrutura por atacante + categoria
 PROMPT_ALVOS = """\
-Você é um analista de conflitos internacionais. Analise as notícias abaixo sobre o conflito Irã/EUA/Israel (iniciado em 27 Fev 2026).
+Você é um analista de conflitos internacionais. Analise as notícias abaixo sobre o conflito Irã/EUA/Israel.
 
-Objetivo: identificar NOVOS alvos atacados e classificá-los por PAÍS ATACANTE e TIPO DE ALVO.
+Objetivo: listar ALVOS ATACADOS citados nas notícias, classificados por PAÍS ATACANTE e TIPO DE ALVO.
 
 NOTÍCIAS (mais recentes primeiro):
 {context}
 
-RESPONDA APENAS COM JSON VÁLIDO — sem texto antes ou depois, sem markdown, sem ```:
+RESPONDA APENAS COM JSON VÁLIDO — sem texto antes ou depois, sem markdown:
 {{
   "new_targets": [
     {{
       "atacante": "EUA|Israel|Irã|Hezbollah",
       "categoria": "militar|nuclear|infraestrutura|civil",
       "nome": "Nome do alvo em português, máx 60 chars",
-      "descricao": "1-2 frases descrevendo o ataque. Inclua números e localização.",
-      "date": "D Mês em português (ex: 7 Mar)",
-      "url": "url do artigo original",
-      "source": "nome da fonte"
-    }}
-  ],
-  "stat_updates": [
-    {{
-      "atacante": "EUA|Israel|Irã|Hezbollah",
-      "stat_id": "id do stat HTML (ex: stat-us-militar, stat-ir-bases)",
-      "novo_valor": "novo valor (ex: 25+)"
-    }}
-  ],
-  "summary_updates": [
-    {{
-      "atacante": "EUA|Israel|Irã|Hezbollah",
-      "summary": "1-2 frases sobre o padrão de alvos deste atacante."
+      "descricao": "1 frase em português descrevendo o ataque, com local.",
+      "url": "url do artigo original (copie exatamente da notícia)"
     }}
   ]
 }}
 
-IDs de stats disponíveis:
-- EUA: stat-us-militar, stat-us-nuclear, stat-us-infra, stat-us-civil
-- Israel: stat-il-strikes, stat-il-nuclear, stat-il-infra, stat-il-dahiyeh
-- Irã: stat-ir-bases, stat-ir-missiles, stat-ir-drones, stat-ir-civil
-- Hezbollah: stat-hzb-mortos
-
-Regras: máx 6 novos alvos, seja factual e neutro, NUNCA use emojis de bandeira."""
+Regras: máx 4 alvos; só alvos realmente atacados citados no texto; se não houver nenhum, retorne "new_targets": []; seja factual e neutro; NUNCA use emojis."""
 
 
 def is_available() -> bool:
@@ -125,11 +104,11 @@ def is_available() -> bool:
         return False
 
 
-def _build_context(articles: list, limit: int = 5) -> str:
+def _build_context(articles: list, limit: int = 5, chars: int = 600) -> str:
     sorted_arts = sorted(articles, key=lambda a: a.get("published_at", ""), reverse=True)
     parts = []
     for i, a in enumerate(sorted_arts[:limit], 1):
-        body = (a.get("full_text") or a.get("content") or a.get("description") or "")[:600]
+        body = (a.get("full_text") or a.get("content") or a.get("description") or "")[:chars]
         parts.append(
             f"[{i}] {a.get('source','')} | {a.get('published_at','')[:10]}\n"
             f"Título: {a.get('title','')}\n"
@@ -139,20 +118,21 @@ def _build_context(articles: list, limit: int = 5) -> str:
     return "\n\n---\n\n".join(parts)
 
 
-def _call_ollama(prompt: str) -> dict | None:
+def _call_ollama(prompt: str, num_predict: int = 1000, num_ctx: int = 2048,
+                 timeout: int = 300) -> dict | None:
     payload = {
         "model":  OLLAMA_MODEL,
         "prompt": prompt,
         "stream": False,
         "options": {
             "temperature": 0.15,
-            "num_predict": 1000,
-            "num_ctx":     2048,
+            "num_predict": num_predict,
+            "num_ctx":     num_ctx,
         },
         "format": "json",
     }
     try:
-        r = requests.post(OLLAMA_URL, json=payload, timeout=300)
+        r = requests.post(OLLAMA_URL, json=payload, timeout=timeout)
         r.raise_for_status()
         raw = r.json().get("response", "").strip()
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.MULTILINE).strip()
@@ -168,8 +148,9 @@ def _call_ollama(prompt: str) -> dict | None:
 def _process_alvos(articles: list) -> dict:
     """Processamento especial para seção alvos — retorna new_targets por atacante/categoria."""
     print(f"  🦙 Ollama [alvos — modo especial] — {len(articles)} artigos...")
-    prompt = PROMPT_ALVOS.format(context=_build_context(articles, limit=6))
-    result = _call_ollama(prompt)
+    # contexto menor + janela maior: antes a resposta saía cortada (JSON inválido) ou estourava 300s
+    prompt = PROMPT_ALVOS.format(context=_build_context(articles, limit=4, chars=450))
+    result = _call_ollama(prompt, num_predict=900, num_ctx=3072, timeout=600)
 
     if not result or "new_targets" not in result:
         print(f"    ✗ Falha no modo alvos")
