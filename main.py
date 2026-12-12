@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """
-Pipeline — Conflito Irã/EUA/Israel 2026
+AutoNews — Pipeline de notícias por tema
 ========================================
 
+TEMAS (topics/<tema>.py):
+    iran   Conflito Irã/EUA/Israel 2026  → pages/      (padrão)
+    ia     Radar de IA (Claude & cia.)   → pages/ia/
+
 USO:
-    python main.py                    # roda tudo (scrape + treat + inject)
+    python main.py                    # roda tudo (scrape + treat + inject) no tema padrão
+    python main.py --topic ia         # qualquer comando abaixo vale para outro tema
     python main.py --only-scrape      # só busca notícias e salva raw_articles.json
     python main.py --only-treat       # só processa o raw_articles.json já salvo (sem gastar NewsAPI)
     python main.py --only-inject      # só injeta o processed_articles.json já salvo no HTML
@@ -29,6 +34,7 @@ PARA GEMINI (fallback online gratuito):
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -38,6 +44,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from dotenv import load_dotenv
 load_dotenv()
+
+# O tema precisa estar definido ANTES de importar o resto do pipeline,
+# porque scraper/processadores/injetor leem as constantes dele no import.
+_pre = argparse.ArgumentParser(add_help=False)
+_pre.add_argument("--topic", default=os.getenv("AUTONEWS_TOPIC", "iran"))
+os.environ["AUTONEWS_TOPIC"] = _pre.parse_known_args()[0].topic
+
+from topics               import TOPIC, available as available_topics
 
 from scraper.newsapi      import fetch_all
 from processor            import process as ai_process
@@ -52,10 +66,12 @@ from utils.html_injector  import inject_all
 
 def parse_args():
     p = argparse.ArgumentParser(
-        description="Pipeline de atualização — Conflito Irã 2026",
+        description="AutoNews — pipeline de atualização por tema",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
+    p.add_argument("--topic", choices=available_topics(), default=os.environ["AUTONEWS_TOPIC"],
+                   help="Tema a atualizar (default: iran)")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--only-scrape",  action="store_true",
                       help="Só busca notícias e salva raw_articles.json")
@@ -80,7 +96,7 @@ def parse_args():
 
 def print_header():
     print("\n" + "═" * 58)
-    print("  🌐 Pipeline — Conflito Irã/EUA/Israel 2026")
+    print(f"  🌐 AutoNews — {TOPIC.NAME}")
     print(f"  {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("═" * 58)
 
@@ -152,7 +168,7 @@ def run_scrape(state: dict, enrich: bool = True) -> list[dict]:
     try:
         import re as _re
         hoje = strftime_pt(datetime.now(), "%d %b %Y").lstrip("0")
-        pages_dir = Path("pages")
+        pages_dir = Path(TOPIC.PAGES_DIR)
         if pages_dir.exists():
             for page in pages_dir.glob("*.html"):
                 html = page.read_text(encoding="utf-8")
@@ -224,7 +240,7 @@ def main():
         from utils.cache import PIPELINE_STATE
         if PIPELINE_STATE.exists():
             PIPELINE_STATE.unlink()
-            print("  🗑️  Cache de state apagado. Próximo run rebusca tudo desde 27 Fev.")
+            print(f"  🗑️  Cache de state apagado. Próximo run rebusca tudo desde {CONFLICT_START_DATE}.")
         else:
             print("  ℹ️  Cache já estava vazio.")
         return

@@ -1,7 +1,10 @@
 """Utilitários de data para o pipeline."""
 from datetime import datetime, timedelta
 
-CONFLICT_START_DATE = "2026-02-27"
+from topics import TOPIC as T
+
+# Data inicial do tema (nome antigo mantido por compatibilidade)
+CONFLICT_START_DATE = T.START_DATE
 
 MONTH_PT = {
     "Jan": "Jan", "Feb": "Fev", "Mar": "Mar", "Apr": "Abr",
@@ -37,11 +40,10 @@ def get_from_date(cache: dict) -> str:
     else:
         dt = None; reason = None
 
-    if dt is None:
-        return CONFLICT_START_DATE
-
     conflict_start  = datetime.strptime(CONFLICT_START_DATE, "%Y-%m-%d")
     oldest_allowed  = datetime.now() - timedelta(days=29)   # limite NewsAPI free
+    if dt is None:
+        dt, reason = conflict_start, "primeiro run"
     dt = max(dt, conflict_start, oldest_allowed)
 
     result = dt.strftime("%Y-%m-%d")

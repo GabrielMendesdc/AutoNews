@@ -1,16 +1,40 @@
-# Conflito Irã 2026 — Pipeline de Atualização
+# AutoNews — Pipeline de notícias por tema
 
-Site de inteligência visual com atualização automática via NewsAPI + IA local (Ollama) ou online (Gemini Flash).
+Sites de inteligência visual com atualização automática via NewsAPI + IA local (Ollama) ou online (Gemini Flash).
+O motor é o mesmo para qualquer assunto; o que muda de um tema para outro fica em `topics/<tema>.py`.
+
+| Tema | Comando | Páginas | Cache |
+|------|---------|---------|-------|
+| Conflito Irã/EUA/Israel 2026 | `python main.py` (ou `--topic iran`) | `pages/` | `cache/` |
+| Radar de IA (Claude, Anthropic e o mercado de IA) | `python main.py --topic ia` | `pages/ia/` | `cache/ia/` |
+
+## Criar um tema novo
+
+1. Copie `topics/ia.py` para `topics/<novo>.py` e ajuste: queries, palavras-chave de relevância,
+   seções (`SECTION_PAGE_MAP`, `SECTION_DESCRIPTIONS`, `CATEGORY_KEYWORDS`), tags, prompt e pastas.
+2. Crie a pasta de páginas com um HTML por seção. Cada página precisa do marcador
+   `<!-- INSERT:<seção> -->`; a timeline usa `id="main-timeline"` + `<!-- TIMELINE-INSERT -->`.
+3. Rode `python main.py --topic <novo>` e adicione uma linha no cron.
+
+Opções úteis do tema: `HISTORY_LIMIT` (acumula as N notícias mais novas por página em vez de trocar
+tudo a cada run), `TIMELINE_AGGREGATE` (a Linha do Tempo recebe as notícias de todas as seções) e
+`CATEGORY_PRIORITY` (palavras que mandam a notícia direto para uma seção).
+
+Atenção à cota: a NewsAPI free dá 100 requests/dia **somando todos os temas** (1 por query + 1 de diagnóstico).
 
 ## Estrutura
 
 ```
-iran-war-2026/
-├── main.py                       # Entry point com flags CLI
+AutoNews/
+├── main.py                       # Entry point com flags CLI (--topic escolhe o tema)
+├── topics/
+│   ├── iran.py                   # Tema: conflito Irã (queries, seções, prompts, tags…)
+│   └── ia.py                     # Tema: Radar de IA
 ├── .env.example                  # Modelo de configuração
 ├── css/
 │   └── style.css                 # CSS compartilhado por todas as páginas
 ├── pages/
+│   ├── ia/                       # Páginas do Radar de IA (/AutoNews/ia/)
 │   ├── index.html                # Página inicial com cards de navegação
 │   ├── timeline.html             # Linha do Tempo
 │   ├── custos.html               # Custos Balísticos

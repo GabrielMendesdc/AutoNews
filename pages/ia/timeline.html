@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linha do Tempo da IA | Radar de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  /* Radar de IA: mesmo visual do monitor, com o laranja do Claude como destaque */
+  :root { --accent-orange:#d97757; }
+  .page-header h1 em { color:#d97757; }
+  .empty-state { max-width:1200px; margin:0 auto; padding:2rem; color:var(--muted); font-size:0.85rem; }
+  .section[id^="latest-"] ~ .empty-state { display:none; }
+  #main-timeline:has(.tl-item) ~ .empty-state { display:none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand">✳ Radar de IA</a>
+  <a href="timeline.html" class="active">Linha do Tempo</a>
+  <a href="anthropic.html" class="">Claude</a>
+  <a href="modelos.html" class="">Modelos</a>
+  <a href="ferramentas.html" class="">Ferramentas</a>
+  <a href="mercado.html" class="">Mercado</a>
+  <a href="regulacao.html" class="">Regulação</a>
+</nav>
+
+<div style="max-width:1200px;margin:0 auto;">
+<div class="page-header">
+  <div class="page-label">// 01 — <span class="live-dot"></span>Situação em atualização · 12 Dez 2026</div>
+  <h1><em>Linha do Tempo</em> da IA</h1>
+  <p class="page-subtitle">Tudo o que saiu no mundo da IA, das notícias mais novas para as mais antigas.</p>
+</div>
+</div>
+
+<div class="section">
+  <div class="section-label">// Cronologia</div>
+  <h2>Últimas notícias</h2>
+  <div class="timeline" id="main-timeline">
+<!-- TIMELINE-INSERT -->
+<!-- AUTO-UPDATE:timeline-cards | 12 Dez 2026 01:00 UTC -->
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_6">
+      <label class="expand-btn" for="auto_timeline_6">↳ expandir</label>
+      <div class="expandable-body">The Information: Nvidia planeja alugar chips AI em vez de vendê-los aos provedores. Nscale pausa projeto de data center por falta de financiamento.<br><a class="source-link" href="https://www.theinformation.com/articles/nvidia-shift-renting-chips-ease-neoclouds-credit-crisis" target="_blank" rel="noopener">↗ The Information</a></div>
+      <div class="tl-card">
+        <div class="tl-date">11 Dez</div>
+        <div class="tl-title">Nvidia Renting Chips</div>
+        <div class="tl-body">Nvidia planeja mudar modelo de negócio para alugar chips AI a provedores regionais, alterando mercado.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_7">
+      <label class="expand-btn" for="auto_timeline_7">↳ expandir</label>
+      <div class="expandable-body">O anúncio visa aumentar a competitividade entre modelos de inteligência artificial dos EUA e da China. Meta também anunciou novas capacidades de previsão natural.<br><a class="source-link" href="https://www.pymnts.com/news/artificial-intelligence/2026/ais-latest-releases-target-the-cost-of-getting-work-done/" target="_blank" rel="noopener">↗ pymnts.com</a></div>
+      <div class="tl-card">
+        <div class="tl-date">11 Dez</div>
+        <div class="tl-title">Meta reduz preços de seu modelo de agentes</div>
+        <div class="tl-body">Meta anunciou uma redução de 30% nos preços do seu modelo de agentes, que reduziu erros de previsão em até 30%.</div>
+        <div class="tl-tags"><span class="tag tag-us">Meta</span><span class="tag tag-neutral">Natural-Language Forecasting</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_8">
+      <label class="expand-btn" for="auto_timeline_8">↳ expandir</label>
+      <div class="expandable-body">O NCX SDK é um cliente zero-dependência para o NuCompute Exchange e oferece funcionalidades como transcrição de áudio em múltiplos arquivos e streaming SSE. O código de exemplo mostra como instalar e usar a API.<br><a class="source-link" href="https://pypi.org/project/ncx-sdk/" target="_blank" rel="noopener">↗ Pypi.org</a></div>
+      <div class="tl-card">
+        <div class="tl-date">11 Dez</div>
+        <div class="tl-title">NuCompute Exchange SDK</div>
+        <div class="tl-body">Acessível via pip, o NCX SDK permite integração com a NuCompute Exchange, uma marketplace de computação distribuída.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_9">
+      <label class="expand-btn" for="auto_timeline_9">↳ expandir</label>
+      <div class="expandable-body">Jared Kaplan, co-fundador da Anthropic, afirmou que &#x27;Almost all important scientific discoveries will involve AI&#x27;. A empresa também anunciou parcerias com outras empresas em inteligência artificial. O lançamento visa reduzir custos de trabalho automatizado.<br><a class="source-link" href="https://www.nature.com/articles/d41586-026-04061-4" target="_blank" rel="noopener">↗ Nature.com</a></div>
+      <div class="tl-card">
+        <div class="tl-date">11 Dez</div>
+        <div class="tl-title">Anthropic lança novas versões de AI</div>
+        <div class="tl-body">Anthropic lançou novas versões de seus produtos, incluindo o Claude e Claude Code.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">Claude</span><span class="tag tag-neutral">Claude Code</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_10">
+      <label class="expand-btn" for="auto_timeline_10">↳ expandir</label>
+      <div class="expandable-body">A Red Hat anunciou que está trabalhando em conjunto com o PureCS, a divisão tecnológica da PureHealth, líder mundial em soluções abertas de software. Esta parceria visa criar uma base de IA soberana para a maior empresa de saúde na região do Golfo.<br><a class="source-link" href="https://www.redhat.com/en/about/press-releases/purecs-builds-sovereign-ai-foundation-with-red-hat" target="_blank" rel="noopener">↗ Redhat.com</a></div>
+      <div class="tl-card">
+        <div class="tl-date">11 Dez</div>
+        <div class="tl-title">Red Hat e PureCS</div>
+        <div class="tl-body">Red Hat colabora com PureCS para criar uma base de IA soberana para a maior empresa de saúde na região do Golfo.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_11">
+      <label class="expand-btn" for="auto_timeline_11">↳ expandir</label>
+      <div class="expandable-body">A nova comissária do Comitê Bancário anunciou que está investigando a Nvidia e planeja regulamentar o setor de IA. O objetivo é garantir que as empresas como a Nvidia estejam em conformidade com os regulamentos de IA.<br><a class="source-link" href="https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang" target="_blank" rel="noopener">↗ The Verge</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">Elizabeth Warren</div>
+        <div class="tl-body">Elizabeth Warren planeja regulamentar o setor de IA, incluindo a Nvidia.</div>
+        <div class="tl-tags"><span class="tag tag-neutral">Elizabeth Warren</span><span class="tag tag-neutral">AI regulation</span><span class="tag tag-neutral">Nvidia investigation</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_12">
+      <label class="expand-btn" for="auto_timeline_12">↳ expandir</label>
+      <div class="expandable-body">O assistente de IA permite que os administradores de TI dependam dos dados do dispositivo para compliance, configuração e segurança. O artigo detalha como implementar e usar o sistema.<br><a class="source-link" href="https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener">↗ Amazon.com</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">Jamf e Amazon Bedrock AgentCore</div>
+        <div class="tl-body">A Jamf construiu um assistente de IA agente com o Amazon Bedrock AgentCore, ajudando a gerir grandes conjuntos de dispositivos Apple.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_13">
+      <label class="expand-btn" for="auto_timeline_13">↳ expandir</label>
+      <div class="expandable-body">TechCrunch: Runlayer, empresa de segurança de agentes AI, anunciou uma rodada de financiamento de $90 milhões. Iconiq e Satya Nadella são alguns dos investidores.<br><a class="source-link" href="https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/" target="_blank" rel="noopener">↗ TechCrunch</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">Runlayer Recebe Investimento</div>
+        <div class="tl-body">Empresa de segurança de agentes AI recebeu investimento de US$ 90 milhões.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_14">
+      <label class="expand-btn" for="auto_timeline_14">↳ expandir</label>
+      <div class="expandable-body">A empresa que detém ChatGPT falhou para a segunda vez na tentativa de impedir três aplicações de marcação contendo o termo GPT. A National Institutes of Health (NIH) espera que os modelos comerciais de inteligência artificial não sejam econômicos no longo prazo.<br><a class="source-link" href="https://www.straitstimes.com/business/chatgpt-creator-openai-loses-second-trademark-opposition-in-singapore" target="_blank" rel="noopener">↗ The Straits Times</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">OpenAI perdeu oposição de marcação em Singapura sobre GPT</div>
+        <div class="tl-body">GPT não será protegido por marcas no país.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_15">
+      <label class="expand-btn" for="auto_timeline_15">↳ expandir</label>
+      <div class="expandable-body">O National Institutes of Health (NIH) não vê um uso sustentável dos modelos comerciais de IA através do Programa OneGov da General Services Administration (GSA). O NIH espera que o uso desses modelos não será economicamente viável a longo prazo. Grafana Labs introduziu dois modelos de IA especializados para observabilidade.<br><a class="source-link" href="https://www.nextgov.com/artificial-intelligence/2026/12/onegov-ai-deals-wont-be-sustainable-long-term-nih-official-says/417711/" target="_blank" rel="noopener">↗ Nextgov</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">OneGov AI não será econômico a longo prazo</div>
+        <div class="tl-body">A NIH espera que o uso de modelos comerciais de inteligência artificial por meio do programa OneGov da GSA não seja econômico no futuro.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_timeline_16">
+      <label class="expand-btn" for="auto_timeline_16">↳ expandir</label>
+      <div class="expandable-body">A Fox News lançou uma newsletter dedicada à inteligência artificial, abordando os mais recentes desenvolvimentos na tecnologia. A newsletter inclui notícias sobre a ameaça crescente de quantum e outros tópicos relacionados à IA.<br><a class="source-link" href="https://www.foxnews.com/tech/ai-newsletter-quantum-threat-rising" target="_blank" rel="noopener">↗ Fox News</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">Newsletter de AI da Fox News</div>
+        <div class="tl-body">Fox News publica newsletter sobre avanços em IA.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+<!-- END-AUTO-UPDATE:timeline-cards -->
+  </div>
+  <div class="empty-state">⏳ Aguardando a primeira coleta automática de notícias desta seção.</div>
+</div>
+
+<div class="disclaimer">
+  <p>Notícias coletadas automaticamente de veículos internacionais (via NewsAPI), resumidas e traduzidas por IA local, com dados até 12 Dez 2026. Resumos automáticos podem conter erros: confira sempre a fonte original no link de cada notícia.</p>
+</div>
+</body>
+</html>

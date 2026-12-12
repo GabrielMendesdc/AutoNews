@@ -20,23 +20,17 @@ import re
 import time
 import requests
 
+from topics import TOPIC as T
+
 OLLAMA_URL   = "http://localhost:11434/api/generate"
 OLLAMA_MODEL = "qwen2.5:3b"   # mude aqui se usar outro modelo
 
-SECTION_DESCRIPTIONS = {
-    "timeline":   "Linha do Tempo — eventos cronológicos do conflito",
-    "custos":     "Custos Balísticos — preços de mísseis, drones e sistemas de defesa",
-    "aliados":    "Aliados & Posicionamentos — quem apoia cada lado e como",
-    "alvos":      "Alvos Atacados — classificados por país atacante e tipo de alvo",
-    "vitimas":    "Vítimas — mortos e feridos por país",
-    "estrategia": "Estratégia Militar — doutrina e táticas de cada lado",
-    "incursoes":  "Incursões Militares — operações específicas realizadas",
-}
-
-VALID_TAGS = ["EUA", "Israel", "Irã", "Líbano", "NATO", "Golfo", "Escalada", "Diplomacia"]
+# Seções, tags e assunto do prompt vêm do tema ativo (topics/<tema>.py)
+SECTION_DESCRIPTIONS = T.SECTION_DESCRIPTIONS
+VALID_TAGS           = T.VALID_TAGS
 
 PROMPT_TEMPLATE = """\
-Você é um analista de conflitos internacionais. Analise as notícias abaixo sobre o conflito Irã/EUA/Israel (iniciado em 27 Fev 2026) e gere um resumo estruturado para a seção "{section_desc}" de um infográfico jornalístico em PORTUGUÊS BRASILEIRO.
+Você é {role}. Analise as notícias abaixo sobre {subject} e gere um resumo estruturado para a seção "{section_desc}" de um infográfico jornalístico em PORTUGUÊS BRASILEIRO.
 
 NOTÍCIAS (mais recentes primeiro):
 {context}
@@ -181,7 +175,7 @@ def process(articles_by_category: dict) -> dict:
             continue
 
         # Seção alvos usa prompt e formato especial
-        if category == "alvos":
+        if category == T.SPECIAL_TARGETS_SECTION:
             result = _process_alvos(articles)
             if result:
                 summaries[category] = result
@@ -197,6 +191,8 @@ def process(articles_by_category: dict) -> dict:
             context      = _build_context(articles),
             valid_tags   = str(VALID_TAGS),
             category     = category,
+            role         = T.PROMPT_ROLE,
+            subject      = T.PROMPT_SUBJECT,
         )
 
         result = _call_ollama(prompt)

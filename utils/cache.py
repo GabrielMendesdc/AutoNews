@@ -3,11 +3,14 @@ import json
 from pathlib import Path
 from datetime import datetime
 
-CACHE_DIR          = Path(__file__).parent.parent / "cache"
+from topics import TOPIC as T
+
+CACHE_DIR          = Path(T.CACHE_DIR)          # cada tema tem o seu cache
 RAW_CACHE          = CACHE_DIR / "raw_articles.json"
 RAW_CACHE_MAX      = 1500   # artigos brutos guardados (os mais recentes); o resto já foi processado
 PROCESSED_CACHE    = CACHE_DIR / "processed_articles.json"
 PIPELINE_STATE     = CACHE_DIR / "pipeline_state.json"
+HISTORY_CACHE      = CACHE_DIR / "history.json"  # notícias acumuladas por seção (HISTORY_LIMIT)
 
 
 def _read(path: Path) -> dict | list:
@@ -86,3 +89,14 @@ def save_processed(summaries: dict):
         len(v.get("new_events", [])) for v in summaries.values() if isinstance(v, dict)
     )
     print(f"  💾 {total_events} eventos processados salvos → {PROCESSED_CACHE}")
+
+
+# ── Histórico por seção (temas com HISTORY_LIMIT > 0) ─────────────────────────
+
+def load_history() -> dict:
+    data = _read(HISTORY_CACHE)
+    return data if isinstance(data, dict) else {}
+
+
+def save_history(history: dict):
+    _write(HISTORY_CACHE, history)

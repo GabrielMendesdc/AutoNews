@@ -1,55 +1,38 @@
-"""Filtro de relevância para artigos do conflito Irã/EUA/Israel."""
+"""Filtro de relevância — palavras-chave e pesos vêm do tema ativo (topics/<tema>.py)."""
+import re
+from functools import lru_cache
 
-REQUIRED_KEYWORDS = [
-    "iran", "irgc", "tehran", "khamenei", "persian",
-    "hezbollah", "hamas", "houthi",
-]
+from topics import TOPIC as T
 
-RELEVANCE_KEYWORDS = {
-    "iran": 3, "irgc": 3, "khamenei": 3, "tehran": 2,
-    "israel": 2, "idf": 2, "netanyahu": 2, "mossad": 2,
-    "centcom": 2, "pentagon": 2, "trump": 1,
-    "missile": 3, "drone": 3, "strike": 3, "attack": 2,
-    "airstrike": 3, "ballistic": 3, "shahed": 3, "patriot": 2,
-    "thaad": 2, "arrow": 2, "intercept": 2, "launch": 2,
-    "bomb": 2, "explosion": 2, "warship": 2,
-    "war": 2, "conflict": 2, "military": 2, "nuclear": 2,
-    "hezbollah": 2, "hamas": 2, "houthi": 2,
-    "casualties": 2, "killed": 2, "dead": 2, "wounded": 2,
-    "gulf": 1, "middle east": 2, "strait of hormuz": 3,
-    "al udeid": 3, "5th fleet": 3, "bahrain": 1,
-    "sanctions": 1, "regime change": 3, "desalination": 3,
-    "bapco": 3, "refinery": 2, "oil facility": 2, "pipeline": 2,
-}
 
-BLACKLIST_KEYWORDS = [
-    "olympic", "olympics", "world cup", "soccer", "football team",
-    "wrestling", "chess", "film festival", "cinema", "music award",
-    "fashion", "economy growth", "gdp", "stock market", "trade deal",
-    "earthquake", "flood", "weather", "climate", "covid", "pandemic",
-    "election campaign", "iran nuclear deal 2015",
-    "persian new year celebration",
-]
+@lru_cache(maxsize=None)
+def _pattern(kw: str) -> re.Pattern:
+    """Palavras curtas (<= 3 letras: 'ai', 'idf', 'war') só batem inteiras;
+    as maiores também como prefixo ('iran' → 'iranian', 'agent' → 'agents')."""
+    tail = r"(?![a-z0-9])" if len(kw) <= 3 else ""
+    return re.compile(r"(?<![a-z0-9])" + re.escape(kw) + tail)
 
-RELEVANCE_MIN_SCORE = 4
+
+def has_kw(kw: str, text: str) -> bool:
+    """`text` já deve estar em minúsculas."""
+    return _pattern(kw).search(text) is not None
 
 
 def score(article: dict) -> int:
     """Retorna -1 (blacklist), 0 (sem keyword obrigatória) ou N (score)."""
     text = " ".join([
-        article.get("title", ""),
-        article.get("description", ""),
-        article.get("content", ""),
+        article.get("title", "") or "",
+        article.get("description", "") or "",
+        article.get("content", "") or "",
     ]).lower()
 
-    for bad in BLACKLIST_KEYWORDS:
-        if bad in text:
-            return -1
+    if any(has_kw(bad, text) for bad in T.BLACKLIST_KEYWORDS):
+        return -1
 
-    if not any(kw in text for kw in REQUIRED_KEYWORDS):
+    if not any(has_kw(kw, text) for kw in T.REQUIRED_KEYWORDS):
         return 0
 
-    return sum(pts for kw, pts in RELEVANCE_KEYWORDS.items() if kw in text)
+    return sum(pts for kw, pts in T.RELEVANCE_KEYWORDS.items() if has_kw(kw, text))
 
 
 def filter_relevant(articles: list[dict]) -> list[dict]:
@@ -58,7 +41,7 @@ def filter_relevant(articles: list[dict]) -> list[dict]:
         s = score(art)
         if s == -1:
             n_black += 1
-        elif s < RELEVANCE_MIN_SCORE:
+        elif s < T.RELEVANCE_MIN_SCORE:
             n_low += 1
         else:
             art["_relevance_score"] = s

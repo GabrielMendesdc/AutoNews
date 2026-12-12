@@ -1,47 +1,40 @@
 """
-Seleciona automaticamente o melhor processador disponível:
+Seleciona automaticamente o melhor processador disponível
+(o assunto — seções, tags, prompts — vem do tema ativo em topics/):
 1. Ollama local (sem rate limit, sem custo) — preferido
 2. Gemini Flash (online, free tier) — fallback
 3. Resumo local simples — fallback final sem IA
 """
 from .ollama_processor import is_available as ollama_ok, process as ollama_process
 from .gemini_processor  import is_available as gemini_ok, process as gemini_process
-from .relevance import filter_relevant
+from .relevance import filter_relevant, has_kw
+from topics import TOPIC as T
 
-
-CATEGORY_KEYWORDS = {
-    "timeline":   ["attack", "strike", "launch", "killed", "war", "offensive", "operation"],
-    "custos":     ["cost", "billion", "million", "price", "budget", "expense", "interceptor"],
-    "aliados":    ["ally", "allies", "nato", "support", "saudi", "gulf", "russia", "china"],
-    "alvos":      ["target", "hit", "destroyed", "facility", "base", "nuclear", "refinery", "port"],
-    "vitimas":    ["casualties", "killed", "dead", "wounded", "civilian", "deaths", "victims"],
-    "estrategia": ["strategy", "doctrine", "tactic", "asymmetric", "deterrence", "plan"],
-    "incursoes":  ["ground", "troops", "incursion", "advance", "division", "infantry", "idf"],
-}
 
 def classify_articles(articles: list[dict]) -> dict[str, list[dict]]:
-    """Classifica artigos sem categoria por keywords no título + descrição."""
-    by_cat = {c: [] for c in CATEGORY_KEYWORDS}
-    by_cat["timeline"] = []  # fallback — todo artigo vai pra timeline se não bater em nada
+    """Classifica artigos sem categoria por keywords no título + descrição.
+    Regras do tema: CATEGORY_PRIORITY ganha direto; senão vence a seção com mais
+    palavras; sem nenhuma → "timeline"."""
+    by_cat: dict[str, list] = {}
 
     for art in articles:
         text = (art.get("title", "") + " " + art.get("description", "")).lower()
-        matched = None
-        best = 0
-        for cat, kws in CATEGORY_KEYWORDS.items():
-            score = sum(1 for kw in kws if kw in text)
-            if score > best:
-                best = score
-                matched = cat
+        matched = next((cat for cat, kws in getattr(T, "CATEGORY_PRIORITY", [])
+                        if any(has_kw(kw, text) for kw in kws)), None)
+        if not matched:
+            best = 0
+            for cat, kws in T.CATEGORY_KEYWORDS.items():
+                score = sum(1 for kw in kws if has_kw(kw, text))
+                if score > best:
+                    best, matched = score, cat
         cat = matched or "timeline"
         art["category"] = cat
-        by_cat[cat].append(art)
+        by_cat.setdefault(cat, []).append(art)
 
     for cat, arts in by_cat.items():
-        if arts:
-            print(f"    {cat:12} → {len(arts)} artigos")
+        print(f"    {cat:12} → {len(arts)} artigos")
 
-    return {k: v for k, v in by_cat.items() if v}
+    return by_cat
 
 
 def _fallback_process(articles_by_category: dict) -> dict:
@@ -55,11 +48,9 @@ def _fallback_process(articles_by_category: dict) -> dict:
         for a in sorted_arts[:3]:
             if not a.get("title"):
                 continue
-            tags = []
             t = a.get("title", "").lower()
-            if any(w in t for w in ["iran", "irgc", "tehran"]): tags.append("Irã")
-            if any(w in t for w in ["israel", "idf"]):           tags.append("Israel")
-            if any(w in t for w in ["us ", "usa", "trump"]):     tags.append("EUA")
+            tags = [tag for tag, words in T.FALLBACK_TAG_RULES.items()
+                    if any(w in t for w in words)]
             events.append({
                 "date":    format_date_pt(a.get("published_at", "")),
                 "title":   a["title"][:120],
@@ -82,8 +73,7 @@ def _fallback_process(articles_by_category: dict) -> dict:
 
 import re as _re
 
-_COUNTRY_WORDS = {"eua", "us", "usa", "irã", "ira", "iran", "israel", "líbano", "libano",
-                  "lebanon", "golfo", "gulf", "nato", "otan", "x", "vs", "e", "and"}
+_GENERIC_WORDS = T.GENERIC_WORDS   # nomes que não tornam um título específico
 _EN_WORDS = {"the", "of", "and", "to", "in", "with", "for", "amid", "is", "on", "as",
              "after", "over", "joining", "forces", "warning", "leaving", "says", "war"}
 _PT_WORDS = {"de", "da", "do", "das", "dos", "e", "em", "com", "para", "no", "na", "os",
@@ -96,7 +86,7 @@ def _words(text: str) -> list[str]:
 
 def _is_generic(title: str) -> bool:
     """'EUA/Irã', 'Irã x Israel', 'Conflito' → genérico demais."""
-    meaningful = [w for w in _words(title) if w not in _COUNTRY_WORDS]
+    meaningful = [w for w in _words(title) if w not in _GENERIC_WORDS]
     return len(title.strip()) < 12 or len(meaningful) < 2
 
 
@@ -176,7 +166,7 @@ def _postprocess(summaries: dict, articles_by_category: dict, check_language: bo
 
     all_articles = [a for arts in articles_by_category.values() for a in arts]
     for cat, summ in summaries.items():
-        if isinstance(summ, dict) and "new_targets" in summ:
+        if isinstance(summ, dict) and "new_targets" in summ and cat == T.SPECIAL_TARGETS_SECTION:
             _postprocess_targets(summ, articles_by_category.get(cat, []), all_articles)
             continue
         if not isinstance(summ, dict) or "new_events" not in summ:

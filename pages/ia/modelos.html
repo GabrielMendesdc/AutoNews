@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos & Lançamentos | Radar de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  /* Radar de IA: mesmo visual do monitor, com o laranja do Claude como destaque */
+  :root { --accent-orange:#d97757; }
+  .page-header h1 em { color:#d97757; }
+  .empty-state { max-width:1200px; margin:0 auto; padding:2rem; color:var(--muted); font-size:0.85rem; }
+  .section[id^="latest-"] ~ .empty-state { display:none; }
+  #main-timeline:has(.tl-item) ~ .empty-state { display:none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand">✳ Radar de IA</a>
+  <a href="timeline.html" class="">Linha do Tempo</a>
+  <a href="anthropic.html" class="">Claude</a>
+  <a href="modelos.html" class="active">Modelos</a>
+  <a href="ferramentas.html" class="">Ferramentas</a>
+  <a href="mercado.html" class="">Mercado</a>
+  <a href="regulacao.html" class="">Regulação</a>
+</nav>
+
+<div style="max-width:1200px;margin:0 auto;">
+<div class="page-header">
+  <div class="page-label">// 03 — <span class="live-dot"></span>Situação em atualização · 12 Dez 2026</div>
+  <h1><em>Modelos</em> & Lançamentos</h1>
+  <p class="page-subtitle">OpenAI, Google, Meta, xAI, DeepSeek, Mistral e outros: o que foi lançado e como se compara.</p>
+</div>
+</div>
+
+<!-- AUTO-UPDATE:modelos | 12 Dez 2026 01:00 UTC -->
+<div class="section" id="latest-modelos">
+  <div class="section-label">// Últimas Notícias</div>
+  <h2>Atualizações Recentes
+    <span class="update-badge">32 artigos · 12 Dez 2026 01:00 UTC</span>
+  </h2>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">
+    Detectadas automaticamente. Clique para expandir e ver fonte.
+  </p>
+  <div class="timeline">
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_modelos_4">
+      <label class="expand-btn" for="auto_modelos_4">↳ expandir</label>
+      <div class="expandable-body">A empresa que detém ChatGPT falhou para a segunda vez na tentativa de impedir três aplicações de marcação contendo o termo GPT. A National Institutes of Health (NIH) espera que os modelos comerciais de inteligência artificial não sejam econômicos no longo prazo.<br><a class="source-link" href="https://www.straitstimes.com/business/chatgpt-creator-openai-loses-second-trademark-opposition-in-singapore" target="_blank" rel="noopener">↗ The Straits Times</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">OpenAI perdeu oposição de marcação em Singapura sobre GPT</div>
+        <div class="tl-body">GPT não será protegido por marcas no país.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_modelos_5">
+      <label class="expand-btn" for="auto_modelos_5">↳ expandir</label>
+      <div class="expandable-body">O National Institutes of Health (NIH) não vê um uso sustentável dos modelos comerciais de IA através do Programa OneGov da General Services Administration (GSA). O NIH espera que o uso desses modelos não será economicamente viável a longo prazo. Grafana Labs introduziu dois modelos de IA especializados para observabilidade.<br><a class="source-link" href="https://www.nextgov.com/artificial-intelligence/2026/12/onegov-ai-deals-wont-be-sustainable-long-term-nih-official-says/417711/" target="_blank" rel="noopener">↗ Nextgov</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">OneGov AI não será econômico a longo prazo</div>
+        <div class="tl-body">A NIH espera que o uso de modelos comerciais de inteligência artificial por meio do programa OneGov da GSA não seja econômico no futuro.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END-AUTO-UPDATE:modelos -->
+<!-- INSERT:modelos -->
+<div class="empty-state">⏳ Aguardando a primeira coleta automática de notícias desta seção.</div>
+
+<div class="disclaimer">
+  <p>Notícias coletadas automaticamente de veículos internacionais (via NewsAPI), resumidas e traduzidas por IA local, com dados até 12 Dez 2026. Resumos automáticos podem conter erros: confira sempre a fonte original no link de cada notícia.</p>
+</div>
+</body>
+</html>

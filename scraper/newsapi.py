@@ -20,68 +20,16 @@ from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 
 from processor.relevance import filter_relevant
+from topics import TOPIC as T
 
 load_dotenv()
 
 NEWSAPI_KEY   = os.getenv("NEWSAPI_KEY", "")
 MAX_PER_QUERY = 20
 
-# ── Queries sem categoria ─────────────────────────────────────────────────────
+# Queries, diagnóstico e filtro vêm do tema ativo (topics/<tema>.py).
 # A CATEGORIA é atribuída pelo processor depois — aqui só buscamos artigos.
-# Cada query foca num ângulo diferente pra minimizar redundância.
-
-SEARCH_QUERIES = [
-    # ── Operações militares ───────────────────────────────────────────────────
-    "Iran missile attack base 2026",
-    "Israel airstrike Iran 2026",
-    "US military strike Iran 2026",
-    "IRGC ballistic missile launch 2026",
-    "Iran drone swarm attack 2026",
-    "Israel F-35 strike Tehran 2026",
-    "US B-2 bomber Iran 2026",
-
-    # ── Alvos específicos ─────────────────────────────────────────────────────
-    "Iran nuclear facility attack 2026",
-    "Iran oil refinery attack 2026",
-    "Iran desalination plant drone 2026",
-    "Bahrain fifth fleet attack 2026",
-    "Al Udeid base Qatar missile 2026",
-    "Ali al-Salem Kuwait attack 2026",
-    "RAF Akrotiri Cyprus drone 2026",
-
-    # ── Balanço e perdas ──────────────────────────────────────────────────────
-    "Iran casualties military 2026",
-    "Israel casualties Iran war 2026",
-    "Iran war civilian deaths 2026",
-    "Khamenei killed strike 2026",
-    "Iran navy ship sunk 2026",
-
-    # ── Custos e arsenais ─────────────────────────────────────────────────────
-    "Shahed drone cost Iran 2026",
-    "Patriot THAAD intercept cost 2026",
-    "Iron Dome Arrow intercept 2026",
-    "Iran missile inventory depleted 2026",
-
-    # ── Aliados e geopolítica ─────────────────────────────────────────────────
-    "Saudi Arabia Iran war 2026",
-    "Gulf states Iran conflict 2026",
-    "NATO Article 5 Iran 2026",
-    "Russia China Iran war 2026",
-    "Hezbollah Lebanon Iran war 2026",
-    "Houthis Yemen Iran 2026",
-
-    # ── Estratégia e diplomacia ───────────────────────────────────────────────
-    "Iran regime change Trump 2026",
-    "Iran ceasefire negotiations 2026",
-    "Iran nuclear deal collapse 2026",
-    "IAEA Iran nuclear inspection 2026",
-    "Iran war strategy asymmetric 2026",
-
-    # ── Incursões terrestres ──────────────────────────────────────────────────
-    "Israel ground operation Lebanon 2026",
-    "IDF 91st division Lebanon 2026",
-    "Hezbollah rocket Israel 2026",
-]
+SEARCH_QUERIES = T.SEARCH_QUERIES
 
 
 # ─── Diagnóstico ──────────────────────────────────────────────────────────────
@@ -89,7 +37,7 @@ SEARCH_QUERIES = [
 def diagnose(from_date: str) -> bool:
     print("\n🔬 Diagnóstico NewsAPI...")
     params = {
-        "q": "Iran war 2026", "from": from_date,
+        "q": T.DIAGNOSE_QUERY, "from": from_date,
         "language": "en", "pageSize": 3, "apiKey": NEWSAPI_KEY,
     }
     try:
@@ -123,6 +71,9 @@ def _fetch_one(query: str, from_date: str) -> list[dict]:
         "sortBy": "publishedAt", "pageSize": MAX_PER_QUERY,
         "apiKey": NEWSAPI_KEY,
     }
+    exclude = getattr(T, "EXCLUDE_DOMAINS", [])
+    if exclude:
+        params["excludeDomains"] = ",".join(exclude)
     try:
         r = requests.get("https://newsapi.org/v2/everything", params=params, timeout=15)
         r.raise_for_status()

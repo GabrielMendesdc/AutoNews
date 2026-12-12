@@ -8,31 +8,15 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from utils.date_utils import strftime_pt
+from utils.cache import load_history, save_history
+from topics import TOPIC as T
 
-PAGES_DIR = Path(__file__).parent.parent / "pages"
-
-TAG_CLASS_MAP = {
-    "Irã":       "tag-ir",
-    "Israel":    "tag-il",
-    "EUA":       "tag-us",
-    "Líbano":    "tag-neutral",
-    "NATO":      "tag-neutral",
-    "Golfo":     "tag-neutral",
-    "Diplomacia":"tag-neutral",
-    "Escalada":  "tag-orange",
-    "Notícia":   "tag-neutral",
-}
-
-# Mapa: nome_secao → arquivo HTML
-SECTION_PAGE_MAP = {
-    "timeline":   "timeline.html",
-    "custos":     "custos.html",
-    "aliados":    "aliados.html",
-    "alvos":      "alvos.html",
-    "vitimas":    "vitimas.html",
-    "estrategia": "estrategia.html",
-    "incursoes":  "incursoes.html",
-}
+# Páginas, seções e cores das tags vêm do tema ativo (topics/<tema>.py)
+PAGES_DIR        = Path(T.PAGES_DIR)
+TAG_CLASS_MAP    = T.TAG_CLASS_MAP
+SECTION_PAGE_MAP = T.SECTION_PAGE_MAP          # nome_secao → arquivo HTML
+HISTORY_LIMIT    = getattr(T, "HISTORY_LIMIT", 0)
+MAX_CARDS        = max(10, HISTORY_LIMIT)
 
 
 def _esc(value) -> str:
@@ -110,7 +94,7 @@ def inject_into_page(section: str, summary: dict, now_str: str, base_idx: int = 
     )
 
     cards_html = "\n".join(
-        _build_tl_card(ev, base_idx + i, section) for i, ev in enumerate(events_sorted[:10])
+        _build_tl_card(ev, base_idx + i, section) for i, ev in enumerate(events_sorted[:MAX_CARDS])
     )
 
     html = page_path.read_text(encoding="utf-8")
@@ -179,14 +163,57 @@ def inject_into_page(section: str, summary: dict, now_str: str, base_idx: int = 
     return True
 
 
+def _dedup_events(events: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for ev in events:
+        key = ev.get("url") or (ev.get("title") or "").lower()
+        if key and key not in seen:
+            seen.add(key)
+            out.append(ev)
+    return out
+
+
+def _aggregate_timeline(summaries: dict) -> dict:
+    """TIMELINE_AGGREGATE: a Linha do Tempo recebe os eventos de todas as seções."""
+    all_events = [ev for summ in summaries.values() if isinstance(summ, dict)
+                  for ev in summ.get("new_events") or []]
+    if not all_events:
+        return summaries
+    tl = dict(summaries.get("timeline") or {})
+    tl["new_events"] = _dedup_events([dict(ev) for ev in all_events])
+    tl["_total_articles"] = sum(s.get("_total_articles", 0) for s in summaries.values()
+                                if isinstance(s, dict))
+    return {**summaries, "timeline": tl}
+
+
+def _merge_history(summaries: dict) -> dict:
+    """HISTORY_LIMIT > 0: junta os eventos novos aos anteriores (cache/history.json),
+    sem repetir URL, mais novos primeiro, no máximo HISTORY_LIMIT por seção."""
+    history = load_history()
+    merged_all = dict(summaries)
+    for section, summ in summaries.items():
+        if not isinstance(summ, dict) or not summ.get("new_events"):
+            continue
+        merged = _dedup_events(list(summ["new_events"]) + history.get(section, []))
+        merged.sort(key=lambda e: e.get("_iso") or "", reverse=True)
+        history[section] = merged[:HISTORY_LIMIT]
+        merged_all[section] = {**summ, "new_events": history[section]}
+    save_history(history)
+    return merged_all
+
+
 def inject_all(summaries: dict):
     """Injeta todos os resumos. Alvos usa lógica especial por atacante/categoria."""
     now_str = strftime_pt(datetime.now(timezone.utc), "%d %b %Y %H:%M UTC")
+    if getattr(T, "TIMELINE_AGGREGATE", False):
+        summaries = _aggregate_timeline(summaries)
+    if HISTORY_LIMIT:
+        summaries = _merge_history(summaries)
     base_idx = 0
     updated = 0
     for section, summary in summaries.items():
-        if section == "alvos" and isinstance(summary, dict) and summary.get("new_targets"):
-            if inject_alvos(summary, PAGES_DIR / SECTION_PAGE_MAP["alvos"]):
+        if section == T.SPECIAL_TARGETS_SECTION and isinstance(summary, dict) and summary.get("new_targets"):
+            if inject_alvos(summary, PAGES_DIR / SECTION_PAGE_MAP[section]):
                 updated += 1
             continue
         if isinstance(summary, dict) and summary.get("new_events"):

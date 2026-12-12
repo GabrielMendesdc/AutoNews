@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar de IA | Radar de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  /* Radar de IA: mesmo visual do monitor, com o laranja do Claude como destaque */
+  :root { --accent-orange:#d97757; }
+  .page-header h1 em { color:#d97757; }
+  .empty-state { max-width:1200px; margin:0 auto; padding:2rem; color:var(--muted); font-size:0.85rem; }
+  .section[id^="latest-"] ~ .empty-state { display:none; }
+  #main-timeline:has(.tl-item) ~ .empty-state { display:none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand">✳ Radar de IA</a>
+  <a href="timeline.html" class="">Linha do Tempo</a>
+  <a href="anthropic.html" class="">Claude</a>
+  <a href="modelos.html" class="">Modelos</a>
+  <a href="ferramentas.html" class="">Ferramentas</a>
+  <a href="mercado.html" class="">Mercado</a>
+  <a href="regulacao.html" class="">Regulação</a>
+</nav>
+
+<div style="max-width:1200px;margin:0 auto;">
+<div class="page-header">
+  <div class="page-label">// 00 — <span class="live-dot"></span>Situação em atualização · 12 Dez 2026</div>
+  <h1><em>Radar</em> de IA</h1>
+  <p class="page-subtitle">As notícias do mundo da inteligência artificial, com foco no Claude e na Anthropic. Coletadas, resumidas e traduzidas automaticamente todos os dias.</p>
+</div>
+</div>
+
+<!-- INSERT:index -->
+
+<div style="max-width:1200px;margin:0 auto;padding:3rem 2rem;">
+  <div class="grid-3">
+    <a href="timeline.html" style="text-decoration:none;"><div class="card" style="text-align:center;padding:2rem;"><div style="font-size:2rem;margin-bottom:0.7rem;">📅</div><div style="font-weight:700;margin-bottom:0.4rem;">Linha do Tempo da IA</div><div style="font-size:0.78rem;color:var(--muted);">Todas as notícias em ordem</div></div></a>
+    <a href="anthropic.html" style="text-decoration:none;"><div class="card" style="text-align:center;padding:2rem;"><div style="font-size:2rem;margin-bottom:0.7rem;">✳️</div><div style="font-weight:700;margin-bottom:0.4rem;">Claude & Anthropic</div><div style="font-size:0.78rem;color:var(--muted);">Modelos, Claude Code e a empresa</div></div></a>
+    <a href="modelos.html" style="text-decoration:none;"><div class="card" style="text-align:center;padding:2rem;"><div style="font-size:2rem;margin-bottom:0.7rem;">🧠</div><div style="font-weight:700;margin-bottom:0.4rem;">Modelos & Lançamentos</div><div style="font-size:0.78rem;color:var(--muted);">GPT, Gemini, Llama, Grok e cia.</div></div></a>
+    <a href="ferramentas.html" style="text-decoration:none;"><div class="card" style="text-align:center;padding:2rem;"><div style="font-size:2rem;margin-bottom:0.7rem;">🛠️</div><div style="font-weight:700;margin-bottom:0.4rem;">Ferramentas & Agentes</div><div style="font-size:0.78rem;color:var(--muted);">Agentes, código e integrações</div></div></a>
+    <a href="mercado.html" style="text-decoration:none;"><div class="card" style="text-align:center;padding:2rem;"><div style="font-size:2rem;margin-bottom:0.7rem;">💰</div><div style="font-weight:700;margin-bottom:0.4rem;">Mercado & Investimentos</div><div style="font-size:0.78rem;color:var(--muted);">Dinheiro, chips e data centers</div></div></a>
+    <a href="regulacao.html" style="text-decoration:none;"><div class="card" style="text-align:center;padding:2rem;"><div style="font-size:2rem;margin-bottom:0.7rem;">⚖️</div><div style="font-weight:700;margin-bottom:0.4rem;">Regulação & Segurança</div><div style="font-size:0.78rem;color:var(--muted);">Leis, processos e segurança</div></div></a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <p>Notícias coletadas automaticamente de veículos internacionais (via NewsAPI), resumidas e traduzidas por IA local, com dados até 12 Dez 2026. Resumos automáticos podem conter erros: confira sempre a fonte original no link de cada notícia.</p>
+</div>
+</body>
+</html>

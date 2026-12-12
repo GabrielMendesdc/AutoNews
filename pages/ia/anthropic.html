@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude & Anthropic | Radar de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  /* Radar de IA: mesmo visual do monitor, com o laranja do Claude como destaque */
+  :root { --accent-orange:#d97757; }
+  .page-header h1 em { color:#d97757; }
+  .empty-state { max-width:1200px; margin:0 auto; padding:2rem; color:var(--muted); font-size:0.85rem; }
+  .section[id^="latest-"] ~ .empty-state { display:none; }
+  #main-timeline:has(.tl-item) ~ .empty-state { display:none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand">✳ Radar de IA</a>
+  <a href="timeline.html" class="">Linha do Tempo</a>
+  <a href="anthropic.html" class="active">Claude</a>
+  <a href="modelos.html" class="">Modelos</a>
+  <a href="ferramentas.html" class="">Ferramentas</a>
+  <a href="mercado.html" class="">Mercado</a>
+  <a href="regulacao.html" class="">Regulação</a>
+</nav>
+
+<div style="max-width:1200px;margin:0 auto;">
+<div class="page-header">
+  <div class="page-label">// 02 — <span class="live-dot"></span>Situação em atualização · 12 Dez 2026</div>
+  <h1><em>Claude</em> & Anthropic</h1>
+  <p class="page-subtitle">Novos modelos Claude, Claude Code, produtos, pesquisa e negócios da Anthropic.</p>
+</div>
+</div>
+
+<!-- AUTO-UPDATE:anthropic | 12 Dez 2026 01:00 UTC -->
+<div class="section" id="latest-anthropic">
+  <div class="section-label">// Últimas Notícias</div>
+  <h2>Atualizações Recentes
+    <span class="update-badge">50 artigos · 12 Dez 2026 01:00 UTC</span>
+  </h2>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">
+    Detectadas automaticamente. Clique para expandir e ver fonte.
+  </p>
+  <div class="timeline">
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_anthropic_0">
+      <label class="expand-btn" for="auto_anthropic_0">↳ expandir</label>
+      <div class="expandable-body">O anúncio visa aumentar a competitividade entre modelos de inteligência artificial dos EUA e da China. Meta também anunciou novas capacidades de previsão natural.<br><a class="source-link" href="https://www.pymnts.com/news/artificial-intelligence/2026/ais-latest-releases-target-the-cost-of-getting-work-done/" target="_blank" rel="noopener">↗ pymnts.com</a></div>
+      <div class="tl-card">
+        <div class="tl-date">11 Dez</div>
+        <div class="tl-title">Meta reduz preços de seu modelo de agentes</div>
+        <div class="tl-body">Meta anunciou uma redução de 30% nos preços do seu modelo de agentes, que reduziu erros de previsão em até 30%.</div>
+        <div class="tl-tags"><span class="tag tag-us">Meta</span><span class="tag tag-neutral">Natural-Language Forecasting</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_anthropic_1">
+      <label class="expand-btn" for="auto_anthropic_1">↳ expandir</label>
+      <div class="expandable-body">Jared Kaplan, co-fundador da Anthropic, afirmou que &#x27;Almost all important scientific discoveries will involve AI&#x27;. A empresa também anunciou parcerias com outras empresas em inteligência artificial. O lançamento visa reduzir custos de trabalho automatizado.<br><a class="source-link" href="https://www.nature.com/articles/d41586-026-04061-4" target="_blank" rel="noopener">↗ Nature.com</a></div>
+      <div class="tl-card">
+        <div class="tl-date">11 Dez</div>
+        <div class="tl-title">Anthropic lança novas versões de AI</div>
+        <div class="tl-body">Anthropic lançou novas versões de seus produtos, incluindo o Claude e Claude Code.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">Claude</span><span class="tag tag-neutral">Claude Code</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END-AUTO-UPDATE:anthropic -->
+<!-- INSERT:anthropic -->
+<div class="empty-state">⏳ Aguardando a primeira coleta automática de notícias desta seção.</div>
+
+<div class="disclaimer">
+  <p>Notícias coletadas automaticamente de veículos internacionais (via NewsAPI), resumidas e traduzidas por IA local, com dados até 12 Dez 2026. Resumos automáticos podem conter erros: confira sempre a fonte original no link de cada notícia.</p>
+</div>
+</body>
+</html>

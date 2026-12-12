@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercado & Investimentos | Radar de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  /* Radar de IA: mesmo visual do monitor, com o laranja do Claude como destaque */
+  :root { --accent-orange:#d97757; }
+  .page-header h1 em { color:#d97757; }
+  .empty-state { max-width:1200px; margin:0 auto; padding:2rem; color:var(--muted); font-size:0.85rem; }
+  .section[id^="latest-"] ~ .empty-state { display:none; }
+  #main-timeline:has(.tl-item) ~ .empty-state { display:none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand">✳ Radar de IA</a>
+  <a href="timeline.html" class="">Linha do Tempo</a>
+  <a href="anthropic.html" class="">Claude</a>
+  <a href="modelos.html" class="">Modelos</a>
+  <a href="ferramentas.html" class="">Ferramentas</a>
+  <a href="mercado.html" class="active">Mercado</a>
+  <a href="regulacao.html" class="">Regulação</a>
+</nav>
+
+<div style="max-width:1200px;margin:0 auto;">
+<div class="page-header">
+  <div class="page-label">// 05 — <span class="live-dot"></span>Situação em atualização · 12 Dez 2026</div>
+  <h1><em>Mercado</em> & Investimentos</h1>
+  <p class="page-subtitle">Rodadas de investimento, aquisições, chips, data centers e receita das empresas de IA.</p>
+</div>
+</div>
+
+<!-- AUTO-UPDATE:mercado | 12 Dez 2026 01:00 UTC -->
+<div class="section" id="latest-mercado">
+  <div class="section-label">// Últimas Notícias</div>
+  <h2>Atualizações Recentes
+    <span class="update-badge">18 artigos · 12 Dez 2026 01:00 UTC</span>
+  </h2>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">
+    Detectadas automaticamente. Clique para expandir e ver fonte.
+  </p>
+  <div class="timeline">
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_mercado_17">
+      <label class="expand-btn" for="auto_mercado_17">↳ expandir</label>
+      <div class="expandable-body">The Information: Nvidia planeja alugar chips AI em vez de vendê-los aos provedores. Nscale pausa projeto de data center por falta de financiamento.<br><a class="source-link" href="https://www.theinformation.com/articles/nvidia-shift-renting-chips-ease-neoclouds-credit-crisis" target="_blank" rel="noopener">↗ The Information</a></div>
+      <div class="tl-card">
+        <div class="tl-date">11 Dez</div>
+        <div class="tl-title">Nvidia Renting Chips</div>
+        <div class="tl-body">Nvidia planeja mudar modelo de negócio para alugar chips AI a provedores regionais, alterando mercado.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <input class="detail-toggle" type="checkbox" id="auto_mercado_18">
+      <label class="expand-btn" for="auto_mercado_18">↳ expandir</label>
+      <div class="expandable-body">TechCrunch: Runlayer, empresa de segurança de agentes AI, anunciou uma rodada de financiamento de $90 milhões. Iconiq e Satya Nadella são alguns dos investidores.<br><a class="source-link" href="https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/" target="_blank" rel="noopener">↗ TechCrunch</a></div>
+      <div class="tl-card">
+        <div class="tl-date">10 Dez</div>
+        <div class="tl-title">Runlayer Recebe Investimento</div>
+        <div class="tl-body">Empresa de segurança de agentes AI recebeu investimento de US$ 90 milhões.</div>
+        <div class="tl-tags"><span class="tag tag-orange">Anthropic</span><span class="tag tag-neutral">OpenAI</span><span class="tag tag-us">Google</span><span class="tag tag-us">Meta</span><span class="tag tag-neutral">xAI</span><span class="tag tag-neutral">Open Source</span><span class="tag tag-il">Lançamento</span><span class="tag tag-neutral">Agentes</span><span class="tag tag-il">Mercado</span><span class="tag tag-ir">Regulação</span><span class="tag tag-ir">Segurança</span><span class="tag tag-neutral">Pesquisa</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END-AUTO-UPDATE:mercado -->
+<!-- INSERT:mercado -->
+<div class="empty-state">⏳ Aguardando a primeira coleta automática de notícias desta seção.</div>
+
+<div class="disclaimer">
+  <p>Notícias coletadas automaticamente de veículos internacionais (via NewsAPI), resumidas e traduzidas por IA local, com dados até 12 Dez 2026. Resumos automáticos podem conter erros: confira sempre a fonte original no link de cada notícia.</p>
+</div>
+</body>
+</html>
